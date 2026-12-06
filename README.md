@@ -1,0 +1,2 @@
+# Arthmadeva production prototype v0.2
+Open index.html locally or publish all contents to a GitHub Pages repository root. No dependencies. Original logos retained. All URLs relative. Lore entries, social links and media await approved content. No donation processing. Privacy copy is provisional. Next: migrate to Astro content collections and test browsers, keyboard, screen readers and performance.
