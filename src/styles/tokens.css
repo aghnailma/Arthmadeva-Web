@@ -1,19 +1,47 @@
-/* Quiet Aether: approved colors and provisional system font fallbacks. */
 :root {
-  color-scheme: dark;
-  --color-bg: #080D15; --color-surface: #111C2C; --color-elevated: #1B2B42;
-  --color-brand: #2563C7; --color-accent: #60A5FA; --color-focus: #91DBFA;
-  --color-text: #F1F5F9; --color-muted: #AAB8CC; --color-border: #64748B;
-  --color-ember: #D9AD68; --color-sage: #91C49A; --color-violet: #B3A2E3;
-  --font-heading: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: Inter, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-franchise: Cinzel, Georgia, serif;
-  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem;
-  --space-section: clamp(2.5rem, 6vw, 5rem); --container-width: 80rem;
-  --gutter: clamp(1rem, 4vw, 3rem); --radius-card: .75rem; --radius-button: .5rem;
-  --focus-ring: 3px solid var(--color-focus); --focus-offset: 4px;
-  --motion-duration: 150ms; --interactive-hover-opacity: .85;
+  /* Studio palette */
+  --color-bg: #080d15;
+  --color-surface: #111c2c;
+  --color-surface-elevated: #1b2b42;
+  --color-brand: #2563c7;
+  --color-accent: #60a5fa;
+  --color-focus: #91dbfa;
+  --color-text: #f1f5f9;
+  --color-muted: #aab8cc;
+  --color-border: #64748b;
+  --color-border-subtle: rgba(100, 116, 139, 0.35);
+
+  /* Franchise accents */
+  --color-ember: #d9ad68;
+  --color-nature: #91c49a;
+  --color-mystic: #b3a2e3;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+
+  /* Spacing & Layout */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-section: clamp(2.5rem, 5vw, 4.5rem);
+  --container-max: 72rem;
+  --radius-sm: 0.375rem;
+  --radius-card: 0.75rem;
+
+  /* Focus & Motion */
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-offset: 3px;
+  --interactive-hover-opacity: 0.88;
+  --motion-duration: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-@media (prefers-reduced-motion: reduce) { :root { --motion-duration: 0ms; } }
-/* Responsive convention: single column at 700px and below. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}

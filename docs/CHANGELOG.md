@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 03A
+
+- Upgraded `tokens.css` and `global.css` with the Quiet Aether production palette, franchise accents, motion tokens, reduced-motion support, and shared UI primitives.
+- Upgraded `StudioHeader.astro`, `PrimaryNavigation.astro` (with no-JavaScript `<details>` mobile drawer), and `StudioFooter.astro`.
+- Aligned `ROADMAP.md` with Phase 03A–03D and Phases 04–09.
+
 ## Unreleased - Phase 02C
 
 - Migrated `/about/`, `/community/`, `/support/`, and `/privacy/` to Astro.

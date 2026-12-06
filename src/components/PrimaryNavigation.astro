@@ -9,9 +9,91 @@ const links = [
   { href: siteUrl('about/'), label: 'About' },
 ];
 ---
-<nav aria-label="Main navigation">
-  {links.map((link) => (
-    <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.label}</a>
-  ))}
+<nav class="primary-nav" aria-label="Main navigation">
+  <ul class="nav-list nav-desktop">
+    {links.map((link) => (
+      <li>
+        <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.label}</a>
+      </li>
+    ))}
+  </ul>
+
+  <details class="nav-mobile">
+    <summary class="nav-toggle">Menu</summary>
+    <ul class="nav-list nav-drawer">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </details>
 </nav>
-<style>nav{display:flex;flex-wrap:wrap;gap:1rem}nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-text)}nav a[aria-current=page]{color:var(--color-accent);text-decoration:underline}</style>
+
+<style>
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-list a:hover {
+    color: var(--color-accent);
+  }
+  .nav-list a[aria-current='page'] {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .nav-mobile {
+    display: none;
+    position: relative;
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .nav-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .nav-drawer {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 12rem;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  @media (max-width: 700px) {
+    .nav-desktop {
+      display: none;
+    }
+    .nav-mobile {
+      display: block;
+    }
+  }
+</style>

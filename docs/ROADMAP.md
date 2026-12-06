@@ -1,11 +1,18 @@
 # Roadmap
 
 - Phase 00 - Baseline audit: completed as static inspection; browser behavior and performance remain unverified.
-- Phase 01 - Foundation: Astro homepage proof of concept, tokens, documentation, and root/subpath build validation. Completion depends on checks reported with the change.
-- Phase 02 - Proposed: migrate and validate the remaining routes, preserving approved content and URLs.
-- Phase 03 - Proposed: add content collections where needed, with schemas and publication review.
-- Phase 04 - Proposed: accessibility and responsive testing, including keyboard, screen reader, 320px, zoom, and contrast.
-- Phase 05 - Proposed: measure performance and finish SEO after the canonical domain is known.
-- Phase 06 - Proposed: configure CI and Pages only when authorized; review content and privacy before publication.
+- Phase 01 - Foundation: completed (Astro foundation, tokens, documentation, telemetry-disabled wrapper, root/subpath build validation).
+- Phase 02 - Route migration: completed (02A Project routes, 02B Editorial routes, 02C Studio & Legal routes — all 12 routes migrated).
+- Phase 03 - Production UI/UX:
+  - Phase 03A: Global Design System & Website Shell
+  - Phase 03B: Homepage & Project Experience
+  - Phase 03C: Editorial & Universe Experience
+  - Phase 03D: Studio Experience & Visual Polish
+- Phase 04 - Content Architecture & Collections: local Markdown/Content Collections with schemas and publication review.
+- Phase 05 - Bilingual Localization: English and Indonesian routing and translated content.
+- Phase 06 - Accessibility & SEO: WCAG 2.1 AA audit, keyboard, screen reader, 320px, 200% zoom, contrast, and SEO metadata.
+- Phase 07 - Performance & QA: performance measurement, asset optimization, and cross-browser QA.
+- Phase 08 - Release Readiness: privacy, content, legacy file, and Git history publication audit.
+- Phase 09 - GitHub Pages Deployment: CI/CD and Pages deployment only when explicitly authorized.
 
 Each phase requires owner approval. No dates or game development milestones are implied.

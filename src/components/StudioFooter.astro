@@ -9,15 +9,52 @@ const footerLinks = [
   { href: siteUrl('privacy/'), label: 'Privacy' },
 ];
 ---
-<footer>
+<footer class="site-footer">
   <Container>
-    <img src={siteUrl('assets/wordmark.jpg')} alt="Arthmadeva Interactive" width="200" />
-    <nav class="footer-links" aria-label="Footer navigation">
-      {footerLinks.map((link) => (
-        <a href={link.href}>{link.label}</a>
-      ))}
-    </nav>
-    <p>&copy; 2026 Arthmadeva Interactive.</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src={siteUrl('assets/wordmark.jpg')} alt="Arthmadeva Interactive" width="200" />
+        <p class="footer-copy">&copy; 2026 Arthmadeva Interactive.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        {footerLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    </div>
   </Container>
 </footer>
-<style>footer{background:#000;padding-block:2rem}.footer-links{display:flex;flex-wrap:wrap;gap:1rem;margin-block:1rem}.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-muted)}</style>
+
+<style>
+  .site-footer {
+    background: #000;
+    border-top: 1px solid var(--color-border-subtle);
+    padding-block: 2.5rem;
+  }
+  .site-footer :global(.footer-inner) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .footer-copy {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: var(--color-accent);
+  }
+</style>

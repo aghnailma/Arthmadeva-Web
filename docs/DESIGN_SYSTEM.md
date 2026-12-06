@@ -1,6 +1,6 @@
 # Design system
 
-Status: approved direction; tokens are implemented, not a completed design system. See `src/styles/tokens.css` for exact color values, spacing, layout, focus, and motion tokens.
+Status: Phase 03A production tokens and website shell implemented; browser contrast/zoom audit pending. See `src/styles/tokens.css` for exact color values, spacing, layout, focus, and motion tokens.
 
 Quiet Aether favors minimal layouts and restrained effects. Avoid excessive gradients, glow, glass, parallax, particles, autoplay video, scroll hijacking, and unnecessary animation. Reuse components and maintain prototype visual continuity.
 
