@@ -1,0 +1,7 @@
+---
+import Container from './Container.astro';
+import PrimaryNavigation from './PrimaryNavigation.astro';
+import { siteUrl } from '../utils/url';
+---
+<header><Container><div class="header-inner"><a class="brand" href={siteUrl()}><img src={siteUrl('assets/symbol.png')} alt="" width="48" height="48" /><img src={siteUrl('assets/wordmark.jpg')} alt="Arthmadeva Interactive" width="190" /></a><PrimaryNavigation /></div></Container></header>
+<style>header{background:#000}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:12px}.brand{display:flex;align-items:center;gap:12px}@media(max-width:700px){.brand img:last-child{width:160px}}</style>

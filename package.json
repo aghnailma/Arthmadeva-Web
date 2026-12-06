@@ -1,0 +1,9 @@
+{
+  "name": "arthmadeva-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "node scripts/astro.mjs dev", "build": "node scripts/astro.mjs build", "preview": "node scripts/astro.mjs preview", "check": "node scripts/astro.mjs check"},
+  "dependencies": {"astro": "7.4.14"},
+  "devDependencies": {"@astrojs/check": "0.9.12", "typescript": "5.9.3"}
+}

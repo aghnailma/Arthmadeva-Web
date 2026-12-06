@@ -1,0 +1,19 @@
+/* Quiet Aether: approved colors and provisional system font fallbacks. */
+:root {
+  color-scheme: dark;
+  --color-bg: #080D15; --color-surface: #111C2C; --color-elevated: #1B2B42;
+  --color-brand: #2563C7; --color-accent: #60A5FA; --color-focus: #91DBFA;
+  --color-text: #F1F5F9; --color-muted: #AAB8CC; --color-border: #64748B;
+  --color-ember: #D9AD68; --color-sage: #91C49A; --color-violet: #B3A2E3;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-franchise: Cinzel, Georgia, serif;
+  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem;
+  --space-section: clamp(2.5rem, 6vw, 5rem); --container-width: 80rem;
+  --gutter: clamp(1rem, 4vw, 3rem); --radius-card: .75rem; --radius-button: .5rem;
+  --focus-ring: 3px solid var(--color-focus); --focus-offset: 4px;
+  --motion-duration: 150ms; --interactive-hover-opacity: .85;
+}
+@media (prefers-reduced-motion: reduce) { :root { --motion-duration: 0ms; } }
+/* Responsive convention: single column at 700px and below. */

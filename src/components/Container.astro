@@ -1,0 +1,6 @@
+---
+interface Props { as?: 'div' | 'main'; id?: string; tabindex?: number }
+const { as: Tag = 'div', id, tabindex } = Astro.props;
+---
+<Tag class="container" id={id} tabindex={tabindex}><slot /></Tag>
+<style>.container{width:100%;max-width:var(--container-width);margin-inline:auto;padding-inline:var(--gutter)}</style>

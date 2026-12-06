@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteUrl } from '../utils/url';
+---
+<BaseLayout title="Home | Arthmadeva Interactive" description="Independent games and imaginative worlds from Indonesia.">
+<section class="hero"><div><p class="eyebrow">INDEPENDENT CREATIVE STUDIO &middot; INDONESIA</p><h1>Creating worlds.<br /><span>Inspiring journeys.</span></h1><p>Independent games, imaginative universes, and stories worth discovering.</p></div><img class="hero-logo" src={siteUrl('assets/symbol.png')} alt="" width="320" height="320" /></section>
+<section><h2>Featured projects</h2><div class="projects"><article class="card flagship"><h3>ARVENDH: HEART OF THE ASHES</h3><p>Pre-modern fantasy and magitech action RPG. In development.</p></article><article class="card"><h3>ARVENDH: Breath of the First Flame</h3><p>A short animated prequel.</p></article></div></section>
+<section><h2>Explore the studio</h2><div class="grid"><article class="card"><h3>Universe</h3><p>Discover the world of ARVENDH.</p></article><article class="card"><h3>Roadmap</h3><p>Windows first; Android planned.</p></article><article class="card"><h3>Community</h3><p>Official channels and ways to support.</p></article></div></section>
+</BaseLayout>
