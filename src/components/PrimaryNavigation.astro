@@ -1,15 +1,25 @@
 ---
-import { siteUrl } from '../utils/url';
+import { getDictionary } from '../i18n/dictionaries';
+import type { Locale } from '../i18n/locales';
+import { localizedUrl } from '../i18n/routing';
+
+interface Props {
+  lang?: Locale;
+}
+const { lang = 'en' } = Astro.props;
+const t = getDictionary(lang);
+const base = import.meta.env.BASE_URL ?? '/';
 const currentPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+
 const links = [
-  { href: siteUrl(), label: 'Home' },
-  { href: siteUrl('projects/'), label: 'Projects' },
-  { href: siteUrl('universe/'), label: 'Universe' },
-  { href: siteUrl('devlog/'), label: 'Devlog' },
-  { href: siteUrl('about/'), label: 'About' },
+  { href: localizedUrl('', lang, base), label: t.nav.home },
+  { href: localizedUrl('projects/', lang, base), label: t.nav.projects },
+  { href: localizedUrl('universe/', lang, base), label: t.nav.universe },
+  { href: localizedUrl('devlog/', lang, base), label: t.nav.devlog },
+  { href: localizedUrl('about/', lang, base), label: t.nav.about },
 ];
 ---
-<nav class="primary-nav" aria-label="Main navigation">
+<nav class="primary-nav" aria-label={t.a11y.mainNav}>
   <ul class="nav-list nav-desktop">
     {links.map((link) => (
       <li>
@@ -19,7 +29,7 @@ const links = [
   </ul>
 
   <details class="nav-mobile">
-    <summary class="nav-toggle">Menu</summary>
+    <summary class="nav-toggle">{t.nav.menu}</summary>
     <ul class="nav-list nav-drawer">
       {links.map((link) => (
         <li>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../../utils/url';
+---
+<BaseLayout lang="id" title="Dukungan | Arthmadeva Interactive" description="Dukung perjalanan kami melalui partisipasi non-finansial.">
+  <div class="page-intro">
+    <p class="eyebrow">KREATIVITAS INDEPENDEN</p>
+    <h1>Dukungan</h1>
+    <p>Dukung perjalanan kami melalui partisipasi non-finansial.</p>
+  </div>
+
+  <section aria-labelledby="current-support">
+    <h2 id="current-support">Tersedia Saat Ini</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">Tersedia</span>
+        <h3>Bagikan proyek kami</h3>
+        <p>Bantu orang lain mengenal karya kami dan semesta ARVENDH.</p>
+        <a href={siteUrl('id/projects/')}>Lihat Proyek &rarr;</a>
+      </article>
+      <article class="card">
+        <span class="badge">Tersedia</span>
+        <h3>Ikuti perkembangan</h3>
+        <p>Pantau pembaruan resmi saat dipublikasikan.</p>
+        <a href={siteUrl('id/devlog/')}>Jelajahi Jurnal &rarr;</a>
+      </article>
+      <article class="card">
+        <span class="badge">Mendatang</span>
+        <h3>Berikan masukan</h3>
+        <p>Saluran umpan balik komunitas resmi akan dibuka saat siap.</p>
+        <a href={siteUrl('id/community/')}>Status Komunitas &rarr;</a>
+      </article>
+    </div>
+    <p class="status">Dukungan finansial, donasi, dan urun dana saat ini belum diaktifkan.</p>
+  </section>
+</BaseLayout>

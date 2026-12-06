@@ -17,4 +17,4 @@ import { siteUrl } from '../utils/url';
 interface Props { title: string; description: string; lang?: 'en' | 'id' }
 const { title, description, lang = 'en' } = Astro.props;
 ---
-<!doctype html><html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="description" content={description} /><title>{title}</title><link rel="icon" href={siteUrl('assets/symbol.png')} /></head><body><SkipLink /><StudioHeader /><Container as="main" id="main" tabindex={-1}><slot /></Container><StudioFooter /></body></html>
+<!doctype html><html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="description" content={description} /><title>{title}</title><link rel="icon" href={siteUrl('assets/symbol.png')} /></head><body><SkipLink lang={lang} /><StudioHeader lang={lang} /><Container as="main" id="main" tabindex={-1}><slot /></Container><StudioFooter lang={lang} /></body></html>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPublishedCodex } from '../../../utils/content';
+import { siteUrl } from '../../../utils/url';
+
+const entries = await getPublishedCodex('id');
+const categories = [
+  { id: 'power', label: 'Sistem Kekuatan', note: 'Mekanika dasar dan aturan dunia.' },
+  { id: 'characters', label: 'Karakter', note: 'Tokoh penting dalam linimasa ARVENDH.' },
+  { id: 'world', label: 'Dunia', note: 'Wilayah, sejarah, dan lore lingkungan.' },
+];
+---
+<BaseLayout lang="id" title="Semesta | Arthmadeva Interactive" description="Kodeks dunia ARVENDH.">
+  <div class="page-intro">
+    <p class="eyebrow ember-eyebrow">KODEKS DUNIA · ARSIP HIDUP</p>
+    <h1 class="franchise-display">Semesta ARVENDH</h1>
+    <p>Indeks dunia, karakter, dan sistem kekuatan yang bebas spoiler.</p>
+  </div>
+
+  <section aria-labelledby="archive-status">
+    <div class="archive-banner">
+      <span class="badge">Status Arsip: Menunggu Publikasi</span>
+      <h2 id="archive-status">Entri kodeks menunggu persetujuan publikasi</h2>
+      <p>Entri lore resmi sedang ditinjau dan akan dipublikasikan di sini setelah disetujui. Tidak ada materi yang belum terverifikasi atau mengandung spoiler.</p>
+      <a href={siteUrl('id/projects/')}>Jelajahi Proyek ARVENDH &rarr;</a>
+    </div>
+  </section>
+
+  {entries.length > 0 && (
+    <section aria-labelledby="codex-heading">
+      <h2 id="codex-heading">Entri Terpublikasi</h2>
+      <div class="grid">
+        {entries.map((entry) => (
+          <article class="card" data-category={entry.data.category}>
+            <span class="badge">{entry.data.category}</span>
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="categories-heading">
+    <p class="eyebrow mystic-eyebrow">STRUKTUR ARSIP</p>
+    <h2 id="categories-heading">Kategori Kodeks Terencana</h2>
+    <div class="grid">
+      {categories.map((cat) => (
+        <article class="card">
+          <span class="badge">{cat.label}</span>
+          <p>{cat.note}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ember-eyebrow {
+    color: var(--color-ember);
+  }
+  .mystic-eyebrow {
+    color: var(--color-mystic);
+  }
+  .franchise-display {
+    font-family: var(--font-display);
+  }
+  .archive-banner {
+    background: radial-gradient(circle at 20% 20%, rgba(217, 173, 104, 0.12), rgba(17, 28, 44, 0.95) 70%);
+    border: 1px solid var(--color-border-subtle);
+    border-top: 3px solid var(--color-ember);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .archive-banner h2 {
+    margin: 0;
+  }
+</style>

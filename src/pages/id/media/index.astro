@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPublishedMedia } from '../../../utils/content';
+
+const mediaItems = await getPublishedMedia('id');
+const collections = [
+  'Tangkapan Layar',
+  'Seni Konsep',
+  'Trailer',
+  'Wallpaper',
+  'Soundtrack',
+  'Materi Pers',
+];
+---
+<BaseLayout lang="id" title="Media | Arthmadeva Interactive" description="Koleksi visual, tangkapan layar, dan trailer.">
+  <div class="page-intro">
+    <p class="eyebrow">KOLEKSI VISUAL</p>
+    <h1>Media</h1>
+    <p>Karya seni, tangkapan layar, trailer, dan materi pers.</p>
+  </div>
+
+  <section aria-labelledby="media-library-heading">
+    {mediaItems.length === 0 ? (
+      <div class="empty-panel">
+        <span class="badge">Status Pustaka: Kosong</span>
+        <h2 id="media-library-heading">Pustaka media</h2>
+        <p>Media resmi akan ditambahkan apabila tersedia dan telah disetujui untuk rilis publik.</p>
+      </div>
+    ) : (
+      <div class="grid">
+        {mediaItems.map((item) => (
+          <article class="card">
+            <span class="badge">{item.data.mediaType}</span>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section aria-labelledby="media-categories-heading">
+    <p class="eyebrow">KOLEKSI TERENCANA</p>
+    <h2 id="media-categories-heading">Kategori Media Mendatang</h2>
+    <div class="grid">
+      {collections.map((item) => (
+        <article class="card">
+          <h3>{item}</h3>
+          <p class="empty-state">Menunggu aset resmi.</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .empty-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .empty-panel h2 {
+    margin: 0;
+  }
+</style>

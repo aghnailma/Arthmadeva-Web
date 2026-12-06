@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const DIST_DIR = join(process.cwd(), 'dist');
 const BASE = (process.env.SITE_BASE ?? '/').replace(/\/?$/, '/');
 
-const ROUTES = [
+const EN_ROUTES = [
   '/',
   '/projects/',
   '/projects/hota/',
@@ -18,6 +18,9 @@ const ROUTES = [
   '/support/',
   '/privacy/',
 ];
+
+const ID_ROUTES = EN_ROUTES.map((r) => (r === '/' ? '/id/' : `/id${r}`));
+const ROUTES = [...EN_ROUTES, ...ID_ROUTES];
 
 const UNAPPROVED_LORE = ['Raevendra', 'Naevyra', 'Nature Restoration'];
 
@@ -36,6 +39,8 @@ for (const route of ROUTES) {
   if (!existsSync(filePath)) continue;
 
   const html = readFileSync(filePath, 'utf8');
+  const expectedLang = route.startsWith('/id/') ? 'id' : 'en';
+  assert(new RegExp(`<html[^>]+lang="${expectedLang}"`, 'i').test(html), `Expected lang="${expectedLang}" in ${relFile}`);
   assert(/<title>[^<]+<\/title>/i.test(html), `Missing <title> in ${relFile}`);
   assert(/<meta\s+name="description"\s+content="[^"]+"/i.test(html), `Missing meta description in ${relFile}`);
   assert(/id="main"/i.test(html), `Missing #main landmark in ${relFile}`);
@@ -44,7 +49,6 @@ for (const route of ROUTES) {
     assert(!html.includes(term), `Unapproved lore "${term}" leaked in ${relFile}`);
   }
 
-  // Validate local href/src references
   const attrRegex = /(?:href|src)="([^"]+)"/g;
   let match;
   while ((match = attrRegex.exec(html)) !== null) {

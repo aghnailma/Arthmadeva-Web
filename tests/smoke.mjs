@@ -7,7 +7,7 @@ const BASE_PATH = (process.env.TEST_BASE ?? '/').replace(/\/?$/, '/');
 const SCREENSHOT_DIR = process.env.SCREENSHOT_DIR ?? join(process.cwd(), 'tests', 'screenshots');
 mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
-const ALL_ROUTES = [
+const EN_ROUTES = [
   '/',
   '/projects/',
   '/projects/hota/',
@@ -21,6 +21,8 @@ const ALL_ROUTES = [
   '/support/',
   '/privacy/',
 ];
+const ID_ROUTES = EN_ROUTES.map((r) => (r === '/' ? '/id/' : `/id${r}`));
+const ALL_ROUTES = [...EN_ROUTES, ...ID_ROUTES];
 
 const VIEWPORTS = [320, 390, 768, 1024, 1440];
 
@@ -50,20 +52,24 @@ async function run() {
       consoleErrors.push(`${page.url()}: ${err.message}`);
     });
 
-    // 1. Test all 12 routes across all 5 viewports
+    // 1. Test all 24 routes across all 5 viewports
     for (const route of ALL_ROUTES) {
+      const expectedLang = route.startsWith('/id/') ? 'id' : 'en';
       for (const width of VIEWPORTS) {
         await page.setViewportSize({ width, height: 800 });
         const res = await page.goto(fullUrl(route), { waitUntil: 'networkidle' });
         check(res && res.status() === 200, `HTTP ${res?.status()} on ${route} (${width}px)`);
+        const lang = await page.evaluate(() => document.documentElement.getAttribute('lang'));
+        check(lang === expectedLang, `Expected lang="${expectedLang}" on ${route}, got "${lang}"`);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
         check(!overflow, `Horizontal overflow at ${width}px on ${route}`);
       }
     }
 
-    // 2. Active nav state, font loading, and full-page screenshots (1440px & 390px)
-    for (const route of ALL_ROUTES) {
-      const slug = route === '/' ? 'home' : route.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+    // 2. Capture representative EN & ID screenshots (1440px & 390px) + font check
+    const SAMPLE_SCREENSHOTS = ['/', '/id/', '/projects/', '/id/projects/', '/about/', '/id/about/'];
+    for (const route of SAMPLE_SCREENSHOTS) {
+      const slug = route === '/' ? 'en-home' : route.replace(/^\/|\/$/g, '').replace(/\//g, '-');
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(fullUrl(route), { waitUntil: 'networkidle' });
       const fontsLoaded = await page.evaluate(async () => {
@@ -88,19 +94,20 @@ async function run() {
     // 4. Reduced motion
     const rmContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const rmPage = await rmContext.newPage();
-    await rmPage.goto(fullUrl('/'), { waitUntil: 'networkidle' });
+    await rmPage.goto(fullUrl('/id/'), { waitUntil: 'networkidle' });
     const motionDuration = await rmPage.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--motion-duration').trim());
     check(motionDuration === '0ms' || motionDuration === '0s', `Expected 0ms reduced motion, got: ${motionDuration}`);
     await rmContext.close();
 
-    // 5. No-JavaScript mobile menu <details> toggle
+    // 5. No-JavaScript mobile menu & language switcher
     const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     const noJsPage = await noJsContext.newPage();
-    await noJsPage.goto(fullUrl('/'), { waitUntil: 'domcontentloaded' });
+    await noJsPage.goto(fullUrl('/id/'), { waitUntil: 'domcontentloaded' });
     const toggle = noJsPage.locator('.nav-toggle');
-    check(await toggle.isVisible(), 'Mobile no-JS menu toggle not visible at 390px');
+    check(await toggle.isVisible(), 'Mobile no-JS menu toggle not visible at 390px on /id/');
     await toggle.click();
-    check(await noJsPage.locator('.nav-drawer').isVisible(), 'Mobile no-JS menu drawer did not open');
+    check(await noJsPage.locator('.nav-drawer').isVisible(), 'Mobile no-JS menu drawer did not open on /id/');
+    check(await noJsPage.locator('.lang-switcher a[lang="en"]').isVisible(), 'EN language switcher link not visible on /id/');
     await noJsContext.close();
 
     check(consoleErrors.length === 0, `Console/page errors: ${consoleErrors.join(' | ')}`);

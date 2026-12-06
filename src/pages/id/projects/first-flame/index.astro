@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getPublishedProjectBySlug } from '../../../../utils/content';
+import { siteUrl } from '../../../../utils/url';
+
+const project = await getPublishedProjectBySlug('first-flame', 'id');
+const title = project?.data.title ?? 'Breath of the First Flame';
+const devStatus = project?.data.developmentStatus ?? 'Dalam konsep awal & pembangunan dunia';
+---
+<BaseLayout lang="id" title={`${title} | Arthmadeva Interactive`} description="Kisah animasi di semesta ARVENDH.">
+  <div class="page-intro">
+    <p class="eyebrow mystic-eyebrow">ARVENDH · KISAH ANIMASI</p>
+    <h1 class="franchise-display">{title}</h1>
+    <p>Kisah animasi yang menelusuri asal-usul mitis dunia ARVENDH.</p>
+    <span class="badge">{devStatus}</span>
+  </div>
+
+  <section>
+    <div class="abstract-visual mystic-visual" aria-hidden="true">
+      <span class="visual-label">ARVENDH // BREATH OF THE FIRST FLAME</span>
+    </div>
+    <h2>Status Proyek</h2>
+    <p>Saat ini berada pada tahap konsep awal dan pembangunan dunia. Media resmi dan pembaruan produksi akan dibagikan setelah disetujui. Belum ada tanggal rilis yang diumumkan.</p>
+    <a href={siteUrl('id/projects/')}>&larr; Kembali ke Proyek</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .mystic-eyebrow,
+  .franchise-display {
+    color: var(--color-mystic);
+  }
+  .franchise-display {
+    font-family: var(--font-display);
+  }
+  .abstract-visual {
+    height: 180px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .mystic-visual {
+    background: radial-gradient(circle at 75% 35%, rgba(179, 162, 227, 0.22), rgba(17, 28, 44, 0.95) 70%);
+    border-top: 3px solid var(--color-mystic);
+  }
+  .visual-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+</style>

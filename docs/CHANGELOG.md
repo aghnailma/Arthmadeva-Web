@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased - Phase 05B
+
+- Implemented all 12 Indonesian routes (`/id/*`) and Indonesian dynamic detail routes (`/id/universe/[slug]/`, `/id/devlog/[slug]/`).
+- Added Indonesian Content Collection entries for `projects` and `roadmap` linked via `translationKey`.
+- Made `SkipLink.astro`, `PrimaryNavigation.astro`, `StudioHeader.astro`, and `StudioFooter.astro` locale-aware and integrated `LanguageSwitcher.astro` (`EN` / `ID`).
+- Added isolated Astro production-build publication leakage integration test (`tests/leakage-integration.mjs`, 106 assertions) and expanded `validate-dist.mjs` (810 checks) and `smoke.mjs` (372 assertions) to all 24 routes.
+
 ## Unreleased - Phase 05A
 
 - Established typed internationalization foundation (`src/i18n/locales.ts`, `src/i18n/dictionaries.ts`, `src/i18n/routing.ts`, `src/components/LanguageSwitcher.astro`) with `en` (default) and `id` (`/id/`).

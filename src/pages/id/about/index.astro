@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../../utils/url';
+
+const pillars = [
+  { title: 'Dunia Imajinatif', desc: 'Merancang latar orisinal dengan aturan, sejarah, dan atmosfer yang koheren.' },
+  { title: 'Pengalaman Bermakna', desc: 'Berfokus pada penceritaan interaktif dan perjalanan pemain yang berkesan.' },
+  { title: 'Keahlian yang Matang', desc: 'Membangun dengan ketelitian, kesederhanaan, dan fondasi teknis yang kuat.' },
+  { title: 'Kreativitas Independen', desc: 'Menjaga arah kreatif orisinal dengan ritme pengembangan yang berkelanjutan.' },
+];
+---
+<BaseLayout lang="id" title="Tentang Studio | Arthmadeva Interactive" description="Studio kreatif independen dari Indonesia.">
+  <div class="page-intro">
+    <p class="eyebrow">TENTANG STUDIO</p>
+    <h1>Tentang Studio</h1>
+    <p>Arthmadeva Interactive adalah studio kreatif independen dari Indonesia.</p>
+  </div>
+
+  <section aria-labelledby="mission-heading">
+    <h2 id="mission-heading">Menciptakan dunia. Menginspirasi perjalanan.</h2>
+    <p>Kami berfokus pada game, dunia imajinatif, dan penceritaan—mengembangkan pengalaman interaktif orisinal dari dasar.</p>
+  </section>
+
+  <section aria-labelledby="pillars-heading">
+    <p class="eyebrow">ASPIRASI KREATIF</p>
+    <h2 id="pillars-heading">Pilar Studio</h2>
+    <div class="grid">
+      {pillars.map((pillar) => (
+        <article class="card">
+          <h3>{pillar.title}</h3>
+          <p>{pillar.desc}</p>
+        </article>
+      ))}
+    </div>
+    <p class="status">Pilar-pilar ini mencerminkan arah kreatif dan aspirasi studio kami.</p>
+    <a href={siteUrl('id/projects/')}>Jelajahi Proyek kami &rarr;</a>
+  </section>
+</BaseLayout>

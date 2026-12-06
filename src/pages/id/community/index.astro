@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../../utils/url';
+
+const pathways = [
+  { title: 'Proyek', desc: 'Ikuti pengembangan game dan kisah animasi kami di semesta ARVENDH.', href: siteUrl('id/projects/'), cta: 'Lihat Proyek' },
+  { title: 'Jurnal Pengembangan', desc: 'Baca pembaruan resmi saat dipublikasikan.', href: siteUrl('id/devlog/'), cta: 'Buka Jurnal' },
+  { title: 'Dukungan', desc: 'Temukan cara non-finansial untuk mendukung perjalanan independen kami.', href: siteUrl('id/support/'), cta: 'Cara Mendukung' },
+];
+---
+<BaseLayout lang="id" title="Komunitas | Arthmadeva Interactive" description="Ikuti studio melalui saluran resmi.">
+  <div class="page-intro">
+    <p class="eyebrow">TERHUBUNG</p>
+    <h1>Komunitas</h1>
+    <p>Ikuti perjalanan studio melalui saluran resmi.</p>
+  </div>
+
+  <section aria-labelledby="channels-heading">
+    <div class="empty-panel">
+      <span class="badge">Saluran Menunggu</span>
+      <h2 id="channels-heading">Saluran resmi</h2>
+      <p>Tautan media sosial terverifikasi akan ditambahkan di sini setelah akun resmi studio ditetapkan.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pathways-heading">
+    <p class="eyebrow">TETAP TERHUBUNG</p>
+    <h2 id="pathways-heading">Tempat Mengikuti Perkembangan</h2>
+    <div class="grid">
+      {pathways.map((item) => (
+        <article class="card">
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+          <a href={item.href}>{item.cta} &rarr;</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .empty-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .empty-panel h2 {
+    margin: 0;
+  }
+</style>

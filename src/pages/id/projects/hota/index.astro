@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getPublishedProjectBySlug } from '../../../../utils/content';
+import { siteUrl } from '../../../../utils/url';
+
+const project = await getPublishedProjectBySlug('hota', 'id');
+const title = project?.data.title ?? 'Heart of the Ashes';
+const devStatus = project?.data.developmentStatus ?? 'Dalam pengembangan awal aktif';
+---
+<BaseLayout lang="id" title={`${title} | Arthmadeva Interactive`} description="RPG aksi-petualangan utama di semesta ARVENDH.">
+  <div class="page-intro">
+    <p class="eyebrow ember-eyebrow">ARVENDH · GAME UTAMA</p>
+    <h1 class="franchise-display">{title}</h1>
+    <p>RPG aksi-petualangan yang berlatar di semesta ARVENDH.</p>
+    <span class="badge">{devStatus}</span>
+  </div>
+
+  <section>
+    <div class="abstract-visual ember-visual" aria-hidden="true">
+      <span class="visual-label">ARVENDH // HEART OF THE ASHES</span>
+    </div>
+    <h2>Platform &amp; Arah Pengembangan</h2>
+    <p>Target pengembangan utama: Windows. Android direncanakan sebagai ekspansi masa depan, bergantung pada validasi teknis. Belum ada tanggal rilis yang diumumkan.</p>
+    <a href={siteUrl('id/projects/')}>&larr; Kembali ke Proyek</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .ember-eyebrow,
+  .franchise-display {
+    color: var(--color-ember);
+  }
+  .franchise-display {
+    font-family: var(--font-display);
+  }
+  .abstract-visual {
+    height: 180px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .ember-visual {
+    background: radial-gradient(circle at 25% 35%, rgba(217, 173, 104, 0.22), rgba(17, 28, 44, 0.95) 70%);
+    border-top: 3px solid var(--color-ember);
+  }
+  .visual-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+</style>
