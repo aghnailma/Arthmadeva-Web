@@ -1,0 +1,40 @@
+{
+  "id": "page-community-en",
+  "locale": "en",
+  "translationKey": "page-community",
+  "status": "published",
+  "route": "/community/",
+  "template": "studio",
+  "title": "Community | Arthmadeva Interactive",
+  "description": "Follow the studio through official channels.",
+  "sections": [
+    {
+      "id": "channels",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "empty-state",
+        "variant": "neutral",
+        "badge": "Channels Pending",
+        "heading": "Official channels",
+        "message": "Verified social links will be added here once official studio accounts are established."
+      }
+    },
+    {
+      "id": "pathways",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "feature-grid",
+        "variant": "cards",
+        "eyebrow": "STAY CONNECTED",
+        "heading": "Where to Follow Along",
+        "items": [
+          { "title": "Projects", "description": "Follow our active game and animation work in the ARVENDH universe.", "link": { "label": "View Projects", "href": "/projects/", "variant": "primary" } },
+          { "title": "Devlog", "description": "Read official development updates when published.", "link": { "label": "Open Devlog", "href": "/devlog/", "variant": "primary" } },
+          { "title": "Support", "description": "Discover nonfinancial ways to support our independent journey.", "link": { "label": "Ways to Support", "href": "/support/", "variant": "primary" } }
+        ]
+      }
+    }
+  ]
+}

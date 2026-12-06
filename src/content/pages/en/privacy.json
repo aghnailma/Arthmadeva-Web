@@ -1,0 +1,27 @@
+{
+  "id": "page-privacy-en",
+  "locale": "en",
+  "translationKey": "page-privacy",
+  "status": "published",
+  "route": "/privacy/",
+  "template": "legal",
+  "title": "Privacy | Arthmadeva Interactive",
+  "description": "Provisional privacy information for this website.",
+  "sections": [
+    {
+      "id": "privacy-scope",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "rich-text",
+        "variant": "provisional",
+        "eyebrow": "SITE INFORMATION",
+        "heading": "Data & Tracking",
+        "paragraphs": [
+          "This website includes no forms, analytics scripts, user accounts, or payment processing.",
+          "Hosting providers may process standard technical request data. Review the hosting provider's privacy terms before public release."
+        ]
+      }
+    }
+  ]
+}

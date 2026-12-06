@@ -1,36 +1,7 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { siteUrl } from '../../utils/url';
----
-<BaseLayout title="Support | Arthmadeva Interactive" description="Support our journey in ways that work for you.">
-  <div class="page-intro">
-    <p class="eyebrow">INDEPENDENT CREATIVITY</p>
-    <h1>Support</h1>
-    <p>Support our journey through nonfinancial participation.</p>
-  </div>
+import ModularPage from '../../components/ModularPage.astro';
+import { getPublishedPageById } from '../../utils/content';
 
-  <section aria-labelledby="current-support">
-    <h2 id="current-support">Available Today</h2>
-    <div class="grid">
-      <article class="card">
-        <span class="badge">Available</span>
-        <h3>Share our projects</h3>
-        <p>Help others discover our work and the ARVENDH universe.</p>
-        <a href={siteUrl('projects/')}>View Projects &rarr;</a>
-      </article>
-      <article class="card">
-        <span class="badge">Available</span>
-        <h3>Follow development</h3>
-        <p>Check official updates as they are published.</p>
-        <a href={siteUrl('devlog/')}>Explore Devlog &rarr;</a>
-      </article>
-      <article class="card">
-        <span class="badge">Future</span>
-        <h3>Offer feedback</h3>
-        <p>Official community feedback channels will open when ready.</p>
-        <a href={siteUrl('community/')}>Community Status &rarr;</a>
-      </article>
-    </div>
-    <p class="status">Financial support, donations, and crowdfunding are not currently enabled.</p>
-  </section>
-</BaseLayout>
+const page = await getPublishedPageById('page-support-en');
+---
+<ModularPage page={page} />

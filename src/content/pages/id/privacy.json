@@ -1,0 +1,27 @@
+{
+  "id": "page-privacy-id",
+  "locale": "id",
+  "translationKey": "page-privacy",
+  "status": "published",
+  "route": "/id/privacy/",
+  "template": "legal",
+  "title": "Privasi | Arthmadeva Interactive",
+  "description": "Informasi privasi sementara untuk situs web ini.",
+  "sections": [
+    {
+      "id": "privacy-scope",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "rich-text",
+        "variant": "provisional",
+        "eyebrow": "INFORMASI SITUS",
+        "heading": "Data & Pelacakan",
+        "paragraphs": [
+          "Situs web ini tidak menyertakan formulir, skrip analitik, akun pengguna, atau pemrosesan pembayaran.",
+          "Penyedia hosting dapat memproses data permintaan teknis standar. Tinjau ketentuan privasi penyedia hosting sebelum rilis publik."
+        ]
+      }
+    }
+  ]
+}

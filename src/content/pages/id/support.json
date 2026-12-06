@@ -1,0 +1,28 @@
+{
+  "id": "page-support-id",
+  "locale": "id",
+  "translationKey": "page-support",
+  "status": "published",
+  "route": "/id/support/",
+  "template": "studio",
+  "title": "Dukungan | Arthmadeva Interactive",
+  "description": "Dukung perjalanan kami melalui partisipasi non-finansial.",
+  "sections": [
+    {
+      "id": "options",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "feature-grid",
+        "variant": "cards",
+        "eyebrow": "KREATIVITAS INDEPENDEN",
+        "heading": "Tersedia Saat Ini",
+        "items": [
+          { "badge": "Tersedia", "title": "Bagikan proyek kami", "description": "Bantu orang lain mengenal karya kami dan semesta ARVENDH.", "link": { "label": "Lihat Proyek", "href": "/id/projects/", "variant": "primary" } },
+          { "badge": "Tersedia", "title": "Ikuti perkembangan", "description": "Pantau pembaruan resmi saat dipublikasikan.", "link": { "label": "Jelajahi Jurnal", "href": "/id/devlog/", "variant": "primary" } },
+          { "badge": "Mendatang", "title": "Berikan masukan", "description": "Saluran umpan balik komunitas resmi akan dibuka saat siap.", "link": { "label": "Status Komunitas", "href": "/id/community/", "variant": "primary" } }
+        ]
+      }
+    }
+  ]
+}

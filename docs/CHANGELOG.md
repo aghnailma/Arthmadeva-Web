@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 05D.3
+
+- Migrated `/about/`, `/id/about/`, `/community/`, `/id/community/`, `/support/`, `/id/support/`, `/privacy/`, and `/id/privacy/` to structured JSON + `ModularPage.astro`.
+- Enforced build-time `validateStructuredPages()` in `src/utils/content.ts` and resolved duplicate `glob-loader` slugs on Indonesian collection entries.
+- Created `docs/CMS_CONTRACT.md` (`v1.0.0`) and marked Phase 05D complete in `docs/ROADMAP.md`.
+
 ## Unreleased - Phase 05D.2
 
 - Added `pages` Content Collection (`src/content.config.ts`, `src/content/pages/en/home.json`, `src/content/pages/id/home.json`) and hardened `safeUrlSchema` in `src/schemas/blocks.ts`.

@@ -1,19 +1,7 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { siteUrl } from '../../utils/url';
----
-<BaseLayout title="Privacy | Arthmadeva Interactive" description="Provisional privacy information for this website.">
-  <div class="page-intro">
-    <p class="eyebrow">SITE INFORMATION</p>
-    <h1>Privacy</h1>
-    <p>Provisional privacy information for this website.</p>
-  </div>
+import ModularPage from '../../components/ModularPage.astro';
+import { getPublishedPageById } from '../../utils/content';
 
-  <section aria-labelledby="privacy-scope">
-    <span class="badge">Provisional Notice</span>
-    <h2 id="privacy-scope">Data &amp; Tracking</h2>
-    <p>This website includes no forms, analytics scripts, user accounts, or payment processing.</p>
-    <p>Hosting providers may process standard technical request data. Review the hosting provider&rsquo;s privacy terms before public release.</p>
-    <a href={siteUrl()}>&larr; Return Home</a>
-  </section>
-</BaseLayout>
+const page = await getPublishedPageById('page-privacy-en');
+---
+<ModularPage page={page} />

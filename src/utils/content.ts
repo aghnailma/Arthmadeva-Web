@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { getPublishedEntries, isPubliclyPublishable } from './governance';
+import { validateStructuredPages } from './page-validation';
 
 export { getPublishedEntries, isPubliclyPublishable };
 export type { PublicationStatus, PublishableData } from './governance';
@@ -58,9 +59,16 @@ export async function getPublishedCounterparts(
 
 export async function getPublishedPageById(id: string) {
   const pages = await getCollection('pages');
-  const match = pages.find((p) => p.data.id === id && p.data.status === 'published');
+  const publishedPages = pages.filter((p) => p.data.status === 'published').map((p) => p.data);
+  const allProjects = await getCollection('projects');
+  const allRoadmap = await getCollection('roadmap');
+  validateStructuredPages(publishedPages, {
+    publishedProjectIds: new Set(allProjects.filter((p) => p.data.status === 'published').map((p) => p.data.id ?? p.id)),
+    publishedRoadmapIds: new Set(allRoadmap.filter((r) => r.data.status === 'published').map((r) => r.data.id ?? r.id)),
+  });
+  const match = publishedPages.find((p) => p.id === id);
   if (!match) {
     throw new Error(`Published page "${id}" not found in pages collection`);
   }
-  return match.data;
+  return match;
 }

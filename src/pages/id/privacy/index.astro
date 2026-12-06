@@ -1,19 +1,7 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { siteUrl } from '../../../utils/url';
----
-<BaseLayout lang="id" title="Privasi | Arthmadeva Interactive" description="Informasi privasi sementara untuk situs web ini.">
-  <div class="page-intro">
-    <p class="eyebrow">INFORMASI SITUS</p>
-    <h1>Privasi</h1>
-    <p>Informasi privasi sementara untuk situs web ini.</p>
-  </div>
+import ModularPage from '../../../components/ModularPage.astro';
+import { getPublishedPageById } from '../../../utils/content';
 
-  <section aria-labelledby="privacy-scope">
-    <span class="badge">Pemberitahuan Sementara</span>
-    <h2 id="privacy-scope">Data &amp; Pelacakan</h2>
-    <p>Situs web ini tidak menyertakan formulir, skrip analitik, akun pengguna, atau pemrosesan pembayaran.</p>
-    <p>Penyedia hosting dapat memproses data permintaan teknis standar. Tinjau ketentuan privasi penyedia hosting sebelum rilis publik.</p>
-    <a href={siteUrl('id/')}>&larr; Kembali ke Beranda</a>
-  </section>
-</BaseLayout>
+const page = await getPublishedPageById('page-privacy-id');
+---
+<ModularPage page={page} />

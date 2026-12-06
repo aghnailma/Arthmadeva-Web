@@ -1,0 +1,40 @@
+{
+  "id": "page-community-id",
+  "locale": "id",
+  "translationKey": "page-community",
+  "status": "published",
+  "route": "/id/community/",
+  "template": "studio",
+  "title": "Komunitas | Arthmadeva Interactive",
+  "description": "Ikuti studio melalui saluran resmi.",
+  "sections": [
+    {
+      "id": "channels",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "empty-state",
+        "variant": "neutral",
+        "badge": "Saluran Menunggu",
+        "heading": "Saluran resmi",
+        "message": "Tautan media sosial terverifikasi akan ditambahkan di sini setelah akun resmi studio ditetapkan."
+      }
+    },
+    {
+      "id": "pathways",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "feature-grid",
+        "variant": "cards",
+        "eyebrow": "TETAP TERHUBUNG",
+        "heading": "Tempat Mengikuti Perkembangan",
+        "items": [
+          { "title": "Proyek", "description": "Ikuti pengembangan game dan kisah animasi kami di semesta ARVENDH.", "link": { "label": "Lihat Proyek", "href": "/id/projects/", "variant": "primary" } },
+          { "title": "Jurnal Pengembangan", "description": "Baca pembaruan resmi saat dipublikasikan.", "link": { "label": "Buka Jurnal", "href": "/id/devlog/", "variant": "primary" } },
+          { "title": "Dukungan", "description": "Temukan cara non-finansial untuk mendukung perjalanan independen kami.", "link": { "label": "Cara Mendukung", "href": "/id/support/", "variant": "primary" } }
+        ]
+      }
+    }
+  ]
+}

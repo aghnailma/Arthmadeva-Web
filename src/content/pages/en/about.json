@@ -1,0 +1,44 @@
+{
+  "id": "page-about-en",
+  "locale": "en",
+  "translationKey": "page-about",
+  "status": "published",
+  "route": "/about/",
+  "template": "studio",
+  "title": "About | Arthmadeva Interactive",
+  "description": "Independent creative studio from Indonesia.",
+  "sections": [
+    {
+      "id": "mission",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "rich-text",
+        "variant": "default",
+        "eyebrow": "THE STUDIO",
+        "heading": "Creating worlds. Inspiring journeys.",
+        "paragraphs": [
+          "Arthmadeva Interactive is an independent creative studio from Indonesia.",
+          "We focus on games, imaginative worlds, and storytelling—developing original interactive experiences from the ground up."
+        ]
+      }
+    },
+    {
+      "id": "pillars",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "feature-grid",
+        "variant": "pillars",
+        "eyebrow": "CREATIVE ASPIRATIONS",
+        "heading": "Studio Pillars",
+        "items": [
+          { "title": "Imaginative Worlds", "description": "Crafting original settings with coherent rules, history, and atmosphere." },
+          { "title": "Meaningful Experiences", "description": "Focusing on interactive storytelling and player journeys that resonate." },
+          { "title": "Thoughtful Craftsmanship", "description": "Building with care, restraint, and respect for technical foundations." },
+          { "title": "Independent Creativity", "description": "Pursuing original creative direction at a sustainable, deliberate pace." }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "page-about-id",
+  "locale": "id",
+  "translationKey": "page-about",
+  "status": "published",
+  "route": "/id/about/",
+  "template": "studio",
+  "title": "Tentang Studio | Arthmadeva Interactive",
+  "description": "Studio kreatif independen dari Indonesia.",
+  "sections": [
+    {
+      "id": "mission",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "rich-text",
+        "variant": "default",
+        "eyebrow": "TENTANG STUDIO",
+        "heading": "Menciptakan dunia. Menginspirasi perjalanan.",
+        "paragraphs": [
+          "Arthmadeva Interactive adalah studio kreatif independen dari Indonesia.",
+          "Kami berfokus pada game, dunia imajinatif, dan penceritaan—mengembangkan pengalaman interaktif orisinal dari dasar."
+        ]
+      }
+    },
+    {
+      "id": "pillars",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "feature-grid",
+        "variant": "pillars",
+        "eyebrow": "ASPIRASI KREATIF",
+        "heading": "Pilar Studio",
+        "items": [
+          { "title": "Dunia Imajinatif", "description": "Merancang latar orisinal dengan aturan, sejarah, dan atmosfer yang koheren." },
+          { "title": "Pengalaman Bermakna", "description": "Berfokus pada penceritaan interaktif dan perjalanan pemain yang berkesan." },
+          { "title": "Keahlian yang Matang", "description": "Membangun dengan ketelitian, kesederhanaan, dan fondasi teknis yang kuat." },
+          { "title": "Kreativitas Independen", "description": "Menjaga arah kreatif orisinal dengan ritme pengembangan yang berkelanjutan." }
+        ]
+      }
+    }
+  ]
+}

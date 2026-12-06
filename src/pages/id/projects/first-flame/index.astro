@@ -3,7 +3,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { getPublishedProjectBySlug } from '../../../../utils/content';
 import { siteUrl } from '../../../../utils/url';
 
-const project = await getPublishedProjectBySlug('first-flame', 'id');
+const project = await getPublishedProjectBySlug('first-flame-id', 'id');
 const title = project?.data.title ?? 'Breath of the First Flame';
 const devStatus = project?.data.developmentStatus ?? 'Dalam konsep awal & pembangunan dunia';
 ---

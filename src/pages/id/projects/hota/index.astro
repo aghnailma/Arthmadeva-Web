@@ -3,7 +3,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { getPublishedProjectBySlug } from '../../../../utils/content';
 import { siteUrl } from '../../../../utils/url';
 
-const project = await getPublishedProjectBySlug('hota', 'id');
+const project = await getPublishedProjectBySlug('hota-id', 'id');
 const title = project?.data.title ?? 'Heart of the Ashes';
 const devStatus = project?.data.developmentStatus ?? 'Dalam pengembangan awal aktif';
 ---

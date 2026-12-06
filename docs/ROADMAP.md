@@ -12,14 +12,11 @@
   - Phase 04A: Content Foundation & Schema
   - Phase 04B: Data-driven Content Experience
   - Phase 04C: Editorial Workflow & Content QA
-- Phase 05 - Bilingual Localization (05A–05C completed):
+- Phase 05 - Bilingual Localization (completed):
   - Phase 05A: Internationalization Foundation
   - Phase 05B: Indonesian Content & Page Localization
   - Phase 05C: Bilingual Experience & Localization QA
-  - Phase 05D: Modular Content & CMS Readiness
-    - Phase 05D.1: Structured Content Foundation
-    - Phase 05D.2: Modular Page Composition
-    - Phase 05D.3: CMS Contract & Modular QA
+  - Phase 05D: Modular Content & CMS Readiness (completed: 05D.1–05D.3)
 - Phase 06 - Accessibility & SEO: WCAG 2.1 AA audit, keyboard, screen reader, 320px, 200% zoom, contrast, and SEO metadata.
 - Phase 07 - Performance & QA: performance measurement, asset optimization, and cross-browser QA.
 - Phase 08 - Release Readiness: privacy, content, legacy file, and Git history publication audit.

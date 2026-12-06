@@ -1,6 +1,6 @@
 ---
 id: roadmap-android-id
-slug: android
+slug: android-id
 title: Android
 summary: Rencana ekspansi, bergantung pada validasi teknis.
 status: published

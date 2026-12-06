@@ -1,0 +1,28 @@
+{
+  "id": "page-support-en",
+  "locale": "en",
+  "translationKey": "page-support",
+  "status": "published",
+  "route": "/support/",
+  "template": "studio",
+  "title": "Support | Arthmadeva Interactive",
+  "description": "Support our journey in ways that work for you.",
+  "sections": [
+    {
+      "id": "options",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "feature-grid",
+        "variant": "cards",
+        "eyebrow": "INDEPENDENT CREATIVITY",
+        "heading": "Available Today",
+        "items": [
+          { "badge": "Available", "title": "Share our projects", "description": "Help others discover our work and the ARVENDH universe.", "link": { "label": "View Projects", "href": "/projects/", "variant": "primary" } },
+          { "badge": "Available", "title": "Follow development", "description": "Check official updates as they are published.", "link": { "label": "Explore Devlog", "href": "/devlog/", "variant": "primary" } },
+          { "badge": "Future", "title": "Offer feedback", "description": "Official community feedback channels will open when ready.", "link": { "label": "Community Status", "href": "/community/", "variant": "primary" } }
+        ]
+      }
+    }
+  ]
+}
