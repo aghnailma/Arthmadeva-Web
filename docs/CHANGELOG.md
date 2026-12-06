@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased - Phase 02A
+
+- Migrated the project index and two project pages; restored navigation to implemented routes.
+
 ## Unreleased - Phase 01 foundation
 
 - Added Astro static homepage proof of concept, reusable layout and components, CSS tokens, and base-aware URLs.

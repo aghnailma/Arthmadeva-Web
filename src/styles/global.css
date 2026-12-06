@@ -17,4 +17,10 @@ section { padding-block: var(--space-section); border-bottom: 1px solid #26374d;
 .projects { grid-template-columns: 3fr 2fr; }
 .card { background: var(--color-surface); border: 1px solid #34445b; border-radius: var(--radius-card); padding: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 .card p { margin: 0 0 .75rem; } .flagship { border-top: 3px solid var(--color-ember); } .flagship h3 { color: var(--color-ember); }
+.flagship h2 { color: var(--color-ember); }
+.card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; }
+.page-intro { padding-block: 4rem 2rem; }
+.page-intro h1 { max-width: 20ch; }
+.status { font-size: .875rem; color: var(--color-muted); }
 @media(max-width:700px) { .hero,.projects { grid-template-columns: 1fr; } .hero { min-height: 0; } .hero-logo { width: 160px; grid-row: 1; } }
+@media(max-width:700px) { .page-intro { padding-block: 2.5rem 1.25rem; } }

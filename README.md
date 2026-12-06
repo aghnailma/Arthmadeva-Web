@@ -1,6 +1,6 @@
 # Arthmadeva Interactive website
 
-The existing v0.2 static prototype remains in the repository root. Open `index.html` for the legacy prototype. The Astro Phase 01 build is a homepage proof of concept only: the other eleven routes and their links are not included in that build. Do not publish it as a complete website.
+The existing v0.2 static prototype remains in the repository root. Open `index.html` for the legacy prototype. The Astro build contains Home and the three project routes; the other eight routes and their links are not included yet. Do not publish it as a complete website.
 
 ## Local development
 

@@ -1,5 +1,8 @@
 ---
 import { siteUrl } from '../utils/url';
+const currentPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+const homePath = siteUrl();
+const projectsPath = siteUrl('projects/');
 ---
-<nav aria-label="Main navigation"><a href={siteUrl()} aria-current="page">Home</a></nav>
-<style>nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-accent);text-decoration:underline}</style>
+<nav aria-label="Main navigation"><a href={homePath} aria-current={currentPath === homePath ? 'page' : undefined}>Home</a><a href={projectsPath} aria-current={currentPath === projectsPath ? 'page' : undefined}>Projects</a></nav>
+<style>nav{display:flex;flex-wrap:wrap;gap:1rem}nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-text)}nav a[aria-current=page]{color:var(--color-accent);text-decoration:underline}</style>

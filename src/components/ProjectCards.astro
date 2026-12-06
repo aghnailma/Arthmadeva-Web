@@ -1,0 +1,9 @@
+---
+import { siteUrl } from '../utils/url';
+interface Props { headingLevel?: 'h2' | 'h3' }
+const { headingLevel: Heading = 'h3' } = Astro.props;
+---
+<div class="projects">
+  <article class="card flagship"><Heading>ARVENDH: HEART OF THE ASHES</Heading><p>Pre-modern fantasy and magitech action RPG. In development.</p><a href={siteUrl('projects/hota/')}>Discover the game &rarr;</a></article>
+  <article class="card"><Heading>ARVENDH: Breath of the First Flame</Heading><p>A short animated prequel.</p><a href={siteUrl('projects/first-flame/')}>Discover the prequel &rarr;</a></article>
+</div>
