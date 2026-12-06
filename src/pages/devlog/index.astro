@@ -1,14 +1,50 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../utils/url';
+
+const posts: Array<{ title: string; date: string; category: string; summary: string; featured?: boolean }> = [];
 ---
 <BaseLayout title="Devlog | Arthmadeva Interactive" description="Official development updates.">
   <div class="page-intro">
     <p class="eyebrow">DEVELOPMENT JOURNAL</p>
     <h1>Devlog</h1>
-    <p>Official development updates.</p>
+    <p>Official development updates, engineering notes, and studio dispatches.</p>
   </div>
-  <section>
-    <h2>Journal coming soon</h2>
-    <p>No public entries yet.</p>
+
+  <section aria-labelledby="journal-status">
+    {posts.length === 0 ? (
+      <div class="empty-panel">
+        <span class="badge">0 Published Entries</span>
+        <h2 id="journal-status">Journal coming soon</h2>
+        <p>No public entries yet. Verified development updates will appear here once approved for publication.</p>
+        <a href={siteUrl('roadmap/')}>View Platform Roadmap &rarr;</a>
+      </div>
+    ) : (
+      <div class="grid">
+        {posts.map((post) => (
+          <article class={`card ${post.featured ? 'flagship' : ''}`}>
+            <span class="badge">{post.category} · {post.date}</span>
+            <h2>{post.title}</h2>
+            <p>{post.summary}</p>
+          </article>
+        ))}
+      </div>
+    )}
   </section>
 </BaseLayout>
+
+<style>
+  .empty-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .empty-panel h2 {
+    margin: 0;
+  }
+</style>

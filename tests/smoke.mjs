@@ -21,7 +21,7 @@ const ALL_ROUTES = [
   '/privacy/',
 ];
 
-const REDESIGNED_ROUTES = ['/', '/projects/', '/projects/hota/', '/projects/first-flame/'];
+const REDESIGNED_ROUTES = ['/universe/', '/devlog/', '/roadmap/', '/media/'];
 const VIEWPORTS = [320, 390, 768, 1024, 1440];
 
 async function run() {

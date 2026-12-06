@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - Phase 03C
+
+- Redesigned `/universe/`, `/devlog/`, `/roadmap/`, and `/media/` using the Quiet Aether design system with honest empty states, extensible structures, and zero unapproved lore or fabricated media.
+- Extended Playwright smoke tests (`tests/smoke.mjs`) to cover all four editorial routes across 5 viewports (`320`–`1440px`).
+
 ## Unreleased - Phase 03B
 
 - Added Playwright isolated Chromium smoke test suite (`tests/smoke.mjs`).

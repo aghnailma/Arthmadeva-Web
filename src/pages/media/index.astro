@@ -1,23 +1,56 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const collections = [
+  'Screenshots',
+  'Concept Art',
+  'Trailers',
+  'Wallpapers',
+  'Soundtrack',
+  'Press Materials',
+];
 ---
-<BaseLayout title="Roadmap | Arthmadeva Interactive" description="Our current platform priorities.">
+<BaseLayout title="Media | Arthmadeva Interactive" description="Artwork, screenshots and trailers.">
   <div class="page-intro">
-    <p class="eyebrow">PLATFORM DIRECTION</p>
-    <h1>Roadmap</h1>
-    <p>Our current platform priorities.</p>
+    <p class="eyebrow">OFFICIAL MEDIA</p>
+    <h1>Media</h1>
+    <p>Artwork, screenshots, trailers, and press materials.</p>
   </div>
-  <section>
-    <div class="grid">
-      <article class="card">
-        <h3>01 · Windows</h3>
-        <p>Primary development target.</p>
-      </article>
-      <article class="card">
-        <h3>02 · Android</h3>
-        <p>Planned expansion, subject to technical validation.</p>
-      </article>
+
+  <section aria-labelledby="media-library-heading">
+    <div class="empty-panel">
+      <span class="badge">Library Status: Empty</span>
+      <h2 id="media-library-heading">Media library</h2>
+      <p>Official media will be added when available and approved for public release.</p>
     </div>
-    <p>No release dates announced.</p>
+  </section>
+
+  <section aria-labelledby="media-categories-heading">
+    <p class="eyebrow">PLANNED COLLECTIONS</p>
+    <h2 id="media-categories-heading">Upcoming Media Categories</h2>
+    <div class="grid">
+      {collections.map((item) => (
+        <article class="card">
+          <h3>{item}</h3>
+          <p class="empty-state">Pending official assets.</p>
+        </article>
+      ))}
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .empty-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .empty-panel h2 {
+    margin: 0;
+  }
+</style>

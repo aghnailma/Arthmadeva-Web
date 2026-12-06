@@ -1,23 +1,39 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const platforms = [
+  {
+    step: '01',
+    title: 'Windows',
+    status: 'Primary Target',
+    summary: 'Primary development target for Heart of the Ashes.',
+  },
+  {
+    step: '02',
+    title: 'Android',
+    status: 'Planned Expansion',
+    summary: 'Planned expansion, subject to technical validation.',
+  },
+];
 ---
 <BaseLayout title="Roadmap | Arthmadeva Interactive" description="Our current platform priorities.">
   <div class="page-intro">
     <p class="eyebrow">PLATFORM DIRECTION</p>
     <h1>Roadmap</h1>
-    <p>Our current platform priorities.</p>
+    <p>Our current platform priorities and development direction.</p>
   </div>
-  <section>
+
+  <section aria-labelledby="platforms-heading">
+    <h2 id="platforms-heading">Platform Priorities</h2>
     <div class="grid">
-      <article class="card">
-        <h3>01 · Windows</h3>
-        <p>Primary development target.</p>
-      </article>
-      <article class="card">
-        <h3>02 · Android</h3>
-        <p>Planned expansion, subject to technical validation.</p>
-      </article>
+      {platforms.map((item) => (
+        <article class="card">
+          <span class="badge">{item.step} · {item.status}</span>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+        </article>
+      ))}
     </div>
-    <p>No release dates announced.</p>
+    <p class="status">No release dates announced. Development plans and priorities may evolve as production progresses.</p>
   </section>
 </BaseLayout>

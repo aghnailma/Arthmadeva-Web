@@ -1,104 +1,81 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../utils/url';
 
 const entries: Array<{ title: string; category: string; summary: string }> = [];
-
-const filters = [
-  { id: 'all', label: 'All' },
-  { id: 'power', label: 'Power system' },
-  { id: 'characters', label: 'Characters' },
-  { id: 'world', label: 'World' },
+const categories = [
+  { id: 'power', label: 'Power System', note: 'Foundational mechanics and world rules.' },
+  { id: 'characters', label: 'Characters', note: 'Key figures across the ARVENDH timeline.' },
+  { id: 'world', label: 'World', note: 'Regions, history, and environmental lore.' },
 ];
 ---
 <BaseLayout title="Universe | Arthmadeva Interactive" description="The ARVENDH world codex.">
   <div class="page-intro">
-    <p class="eyebrow">WORLD CODEX</p>
-    <h1>The ARVENDH universe</h1>
-    <p>A spoiler-conscious index of the world, its characters and power system.</p>
+    <p class="eyebrow ember-eyebrow">WORLD CODEX · LIVING ARCHIVE</p>
+    <h1 class="franchise-display">The ARVENDH universe</h1>
+    <p>A spoiler-conscious index of the world, its characters, and its power system.</p>
   </div>
-  <section aria-labelledby="codex-heading">
-    <h2 id="codex-heading" class="sr-only">Codex entries</h2>
-    <div class="filter" role="group" aria-label="Filter lore">
-      {filters.map((filter, index) => (
-        <button type="button" data-filter={filter.id} aria-pressed={index === 0 ? 'true' : 'false'}>
-          {filter.label}
-        </button>
-      ))}
+
+  <section aria-labelledby="archive-status">
+    <div class="archive-banner">
+      <span class="badge">Archive Status: Pending Publication</span>
+      <h2 id="archive-status">Codex entries pending publication approval</h2>
+      <p>Official lore entries are undergoing review and will be published here once approved. No unverified or spoiler-heavy material is included.</p>
+      <a href={siteUrl('projects/')}>Explore ARVENDH Projects &rarr;</a>
     </div>
-    <p id="count" class="status" role="status">{entries.length} entries</p>
-    {entries.length === 0 ? (
-      <p>Codex entries pending publication approval.</p>
-    ) : (
+  </section>
+
+  {entries.length > 0 && (
+    <section aria-labelledby="codex-heading">
+      <h2 id="codex-heading">Approved Entries</h2>
       <div class="grid">
         {entries.map((entry) => (
           <article class="card" data-category={entry.category}>
+            <span class="badge">{entry.category}</span>
             <h3>{entry.title}</h3>
             <p>{entry.summary}</p>
           </article>
         ))}
       </div>
-    )}
+    </section>
+  )}
+
+  <section aria-labelledby="categories-heading">
+    <p class="eyebrow mystic-eyebrow">ARCHIVE STRUCTURE</p>
+    <h2 id="categories-heading">Planned Codex Categories</h2>
+    <div class="grid">
+      {categories.map((cat) => (
+        <article class="card">
+          <span class="badge">{cat.label}</span>
+          <p>{cat.note}</p>
+        </article>
+      ))}
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  .ember-eyebrow {
+    color: var(--color-ember);
   }
-  .filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+  .mystic-eyebrow {
+    color: var(--color-mystic);
   }
-  .filter button {
-    min-height: 44px;
-    padding: 0.5rem 1rem;
-    border: 1px solid #34445b;
+  .franchise-display {
+    font-family: var(--font-display);
+  }
+  .archive-banner {
+    background: radial-gradient(circle at 20% 20%, rgba(217, 173, 104, 0.12), rgba(17, 28, 44, 0.95) 70%);
+    border: 1px solid var(--color-border-subtle);
+    border-top: 3px solid var(--color-ember);
     border-radius: var(--radius-card);
-    background: var(--color-surface);
-    color: var(--color-text);
-    font: inherit;
-    cursor: pointer;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
-  .filter button[aria-pressed='true'] {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+  .archive-banner h2 {
+    margin: 0;
   }
 </style>
-
-<script>
-  const buttons = Array.from(document.querySelectorAll('.filter button[data-filter]'));
-  const cards = Array.from(document.querySelectorAll('.grid .card[data-category]'));
-  const countEl = document.getElementById('count');
-
-  const applyFilter = (filter: string) => {
-    let visible = 0;
-    for (const card of cards) {
-      const match = filter === 'all' || card.getAttribute('data-category') === filter;
-      card.toggleAttribute('hidden', !match);
-      if (match) visible += 1;
-    }
-    for (const btn of buttons) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');
-    }
-    if (countEl) {
-      countEl.textContent = `${visible} ${visible === 1 ? 'entry' : 'entries'}`;
-    }
-  };
-
-  for (const btn of buttons) {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter') ?? 'all';
-      applyFilter(filter);
-    });
-  }
-</script>
