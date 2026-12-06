@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 05D.1
+
+- Added permanent engineering principles to `AGENTS.md` and divided Phase 05D into `05D.1`–`05D.3` in `docs/ROADMAP.md`.
+- Added typed block registry (`src/schemas/blocks.ts`), structured page schema (`src/schemas/pages.ts`), page validator (`src/utils/page-validation.ts`), and centralized site config (`src/config/site.ts`).
+- Added `tests/modular-schema.mjs` (13 assertions), expanded `tests/leakage-integration.mjs` to scan all `.html/.js/.json` artifacts, and documented the model in `docs/MODULAR_CONTENT.md`.
+
 ## Unreleased - Phase 05C
 
 - Added `getPublishedCounterparts()` in `src/utils/content.ts` and updated `LanguageSwitcher.astro`, `StudioHeader.astro`, `BaseLayout.astro`, and dynamic `[slug].astro` routes to resolve actual publicly eligible `translationKey` counterparts and emit `hreflang`/`canonical` metadata only when a production `SITE` origin is configured.

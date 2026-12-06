@@ -55,12 +55,12 @@ const FIXTURES = [
   },
 ];
 
-function collectHtmlFiles(dir) {
+function collectTextArtifacts(dir) {
   const results = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
-    if (entry.isDirectory()) results.push(...collectHtmlFiles(full));
-    else if (entry.name.endsWith('.html')) results.push(full);
+    if (entry.isDirectory()) results.push(...collectTextArtifacts(full));
+    else if (/\.(?:html|js|json|txt|xml)$/i.test(entry.name)) results.push(full);
   }
   return results;
 }
@@ -90,12 +90,12 @@ try {
   assert.ok(codexEnHtml.includes('/id/universe/sentinel-codex-id-beda/'), 'Codex EN missing counterpart link to /id/universe/sentinel-codex-id-beda/');
   assertions += 1;
 
-  // Verify unpublished sentinels are absent from all HTML
-  const allHtml = collectHtmlFiles(DIST_DIR);
+  // Verify unpublished sentinels are absent from all generated text artifacts (HTML, JS, JSON)
+  const allArtifacts = collectTextArtifacts(DIST_DIR);
   for (const f of FIXTURES.filter((x) => x.sentinel)) {
-    for (const htmlFile of allHtml) {
-      const content = readFileSync(htmlFile, 'utf8');
-      assert.ok(!content.includes(f.sentinel), `Unpublished sentinel "${f.sentinel}" leaked into ${htmlFile}`);
+    for (const artifact of allArtifacts) {
+      const content = readFileSync(artifact, 'utf8');
+      assert.ok(!content.includes(f.sentinel), `Unpublished sentinel "${f.sentinel}" leaked into ${artifact}`);
       assertions += 1;
     }
   }

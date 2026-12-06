@@ -14,3 +14,4 @@
 - Do not ask the owner to perform routine tasks that the agent can execute; resolve routine implementation problems autonomously, and stop only for unresolved critical failures, conflicting instructions, unexpected user changes, or irreversible decisions.
 
 - Disable Astro telemetry for every Astro process with `ASTRO_TELEMETRY_DISABLED=1`. Use the repository npm scripts, which set it for their child process; set it explicitly for direct Astro or CI commands. Never change global settings.
+- Permanent engineering principles: keep the codebase content-driven, modular, extensible, CMS-ready, static-first, accessible, secure by design, localization-aware, AI-maintainable, with a single source of truth and minimal necessary abstraction. Separate editable editorial data from presentation logic, interface dictionaries, design tokens, security rules, and deployment configuration.

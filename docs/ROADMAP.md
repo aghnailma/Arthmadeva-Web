@@ -16,7 +16,10 @@
   - Phase 05A: Internationalization Foundation
   - Phase 05B: Indonesian Content & Page Localization
   - Phase 05C: Bilingual Experience & Localization QA
-  - Phase 05D: Modular Content & CMS Readiness (structured page content, reusable content blocks, clean presentation boundaries, and future admin compatibility)
+  - Phase 05D: Modular Content & CMS Readiness
+    - Phase 05D.1: Structured Content Foundation
+    - Phase 05D.2: Modular Page Composition
+    - Phase 05D.3: CMS Contract & Modular QA
 - Phase 06 - Accessibility & SEO: WCAG 2.1 AA audit, keyboard, screen reader, 320px, 200% zoom, contrast, and SEO metadata.
 - Phase 07 - Performance & QA: performance measurement, asset optimization, and cross-browser QA.
 - Phase 08 - Release Readiness: privacy, content, legacy file, and Git history publication audit.
