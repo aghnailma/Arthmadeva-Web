@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 04A
+
+- Added Astro Content Collections (`src/content.config.ts`) with typed schemas for `projects`, `codex`, `devlog`, `roadmap`, and `media`.
+- Added fail-closed publication governance (`src/utils/content.ts`, `docs/CONTENT_GOVERNANCE.md`) and isolated schema/publication tests (`tests/content-schema.mjs`).
+- Added approved `projects` and `roadmap` entries under `src/content/` while keeping `codex`, `devlog`, and `media` empty.
+
 ## Unreleased - Phase 03D
 
 - Redesigned `/about/`, `/community/`, `/support/`, and `/privacy/` with studio pillars (as aspirations), nonfinancial support clarity, and provisional privacy notice.

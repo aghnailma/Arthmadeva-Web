@@ -8,7 +8,10 @@
   - Phase 03B: Homepage & Project Experience
   - Phase 03C: Editorial & Universe Experience
   - Phase 03D: Studio Experience & Visual Polish
-- Phase 04 - Content Architecture & Collections: local Markdown/Content Collections with schemas and publication review.
+- Phase 04 - Content Architecture & Collections:
+  - Phase 04A: Content Foundation & Schema
+  - Phase 04B: Data-driven Content Experience
+  - Phase 04C: Editorial Workflow & Content QA
 - Phase 05 - Bilingual Localization: English and Indonesian routing and translated content.
 - Phase 06 - Accessibility & SEO: WCAG 2.1 AA audit, keyboard, screen reader, 320px, 200% zoom, contrast, and SEO metadata.
 - Phase 07 - Performance & QA: performance measurement, asset optimization, and cross-browser QA.
