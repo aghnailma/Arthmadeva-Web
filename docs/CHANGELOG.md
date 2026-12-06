@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 02C
+
+- Migrated `/about/`, `/community/`, `/support/`, and `/privacy/` to Astro.
+- Excluded unapproved Universe Codex entries from public build output while preserving legacy source files.
+- Restored complete main and footer navigation links across all twelve routes.
+
 ## Unreleased - Phase 02B
 
 - Migrated `/universe/`, `/devlog/`, `/roadmap/`, and `/media/` to Astro with honest empty states and a no-JavaScript fallback for Universe filtering.

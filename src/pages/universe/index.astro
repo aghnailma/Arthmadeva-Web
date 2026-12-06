@@ -1,14 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const entries = [
-  { title: 'Vale', category: 'power', summary: 'Official entry pending publication.' },
-  { title: 'Auras', category: 'power', summary: 'Official entry pending publication.' },
-  { title: 'Sera', category: 'power', summary: 'Official entry pending publication.' },
-  { title: 'Raevendra', category: 'characters', summary: 'Official entry pending publication.' },
-  { title: 'Naevyra', category: 'characters', summary: 'Official entry pending publication.' },
-  { title: 'Nature Restoration', category: 'world', summary: 'Official entry pending publication.' },
-];
+const entries: Array<{ title: string; category: string; summary: string }> = [];
 
 const filters = [
   { id: 'all', label: 'All' },
@@ -33,14 +26,18 @@ const filters = [
       ))}
     </div>
     <p id="count" class="status" role="status">{entries.length} entries</p>
-    <div class="grid">
-      {entries.map((entry) => (
-        <article class="card" data-category={entry.category}>
-          <h3>{entry.title}</h3>
-          <p>{entry.summary}</p>
-        </article>
-      ))}
-    </div>
+    {entries.length === 0 ? (
+      <p>Codex entries pending publication approval.</p>
+    ) : (
+      <div class="grid">
+        {entries.map((entry) => (
+          <article class="card" data-category={entry.category}>
+            <h3>{entry.title}</h3>
+            <p>{entry.summary}</p>
+          </article>
+        ))}
+      </div>
+    )}
   </section>
 </BaseLayout>
 

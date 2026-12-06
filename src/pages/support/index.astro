@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../utils/url';
+---
+<BaseLayout title="Support | Arthmadeva Interactive" description="Support our journey in ways that work for you.">
+  <div class="page-intro">
+    <p class="eyebrow">INDEPENDENT CREATIVITY</p>
+    <h1>Support</h1>
+    <p>Support our journey in ways that work for you.</p>
+  </div>
+  <section>
+    <div class="grid">
+      <article class="card">
+        <h3>Share our projects</h3>
+        <p>Help others discover our work.</p>
+      </article>
+      <article class="card">
+        <h3>Follow development</h3>
+        <p>Read official updates.</p>
+        <a href={siteUrl('devlog/')}>Explore &rarr;</a>
+      </article>
+      <article class="card">
+        <h3>Offer feedback</h3>
+        <p>Use official community channels when available.</p>
+      </article>
+    </div>
+    <p>Financial support is not currently enabled.</p>
+  </section>
+</BaseLayout>
