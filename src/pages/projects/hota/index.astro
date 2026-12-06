@@ -1,13 +1,18 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPublishedProjectBySlug } from '../../../utils/content';
 import { siteUrl } from '../../../utils/url';
+
+const project = await getPublishedProjectBySlug('hota', 'en');
+const title = project?.data.title ?? 'Heart of the Ashes';
+const devStatus = project?.data.developmentStatus ?? 'In active early development';
 ---
-<BaseLayout title="Heart of the Ashes | Arthmadeva Interactive" description="Flagship action-adventure RPG in the ARVENDH universe.">
+<BaseLayout title={`${title} | Arthmadeva Interactive`} description="Flagship action-adventure RPG in the ARVENDH universe.">
   <div class="page-intro">
     <p class="eyebrow ember-eyebrow">ARVENDH · FLAGSHIP GAME</p>
-    <h1 class="franchise-display">Heart of the Ashes</h1>
+    <h1 class="franchise-display">{title}</h1>
     <p>An action-adventure RPG set in the ARVENDH universe.</p>
-    <span class="badge">In active early development</span>
+    <span class="badge">{devStatus}</span>
   </div>
 
   <section>

@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedCodex } from '../../utils/content';
 import { siteUrl } from '../../utils/url';
 
-const entries: Array<{ title: string; category: string; summary: string }> = [];
+const entries = await getPublishedCodex('en');
 const categories = [
   { id: 'power', label: 'Power System', note: 'Foundational mechanics and world rules.' },
   { id: 'characters', label: 'Characters', note: 'Key figures across the ARVENDH timeline.' },
@@ -30,10 +31,10 @@ const categories = [
       <h2 id="codex-heading">Approved Entries</h2>
       <div class="grid">
         {entries.map((entry) => (
-          <article class="card" data-category={entry.category}>
-            <span class="badge">{entry.category}</span>
-            <h3>{entry.title}</h3>
-            <p>{entry.summary}</p>
+          <article class="card" data-category={entry.data.category}>
+            <span class="badge">{entry.data.category}</span>
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.summary}</p>
           </article>
         ))}
       </div>

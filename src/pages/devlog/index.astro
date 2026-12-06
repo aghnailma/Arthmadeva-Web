@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedDevlog } from '../../utils/content';
 import { siteUrl } from '../../utils/url';
 
-const posts: Array<{ title: string; date: string; category: string; summary: string; featured?: boolean }> = [];
+const posts = await getPublishedDevlog('en');
 ---
 <BaseLayout title="Devlog | Arthmadeva Interactive" description="Official development updates.">
   <div class="page-intro">
@@ -22,10 +23,10 @@ const posts: Array<{ title: string; date: string; category: string; summary: str
     ) : (
       <div class="grid">
         {posts.map((post) => (
-          <article class={`card ${post.featured ? 'flagship' : ''}`}>
-            <span class="badge">{post.category} · {post.date}</span>
-            <h2>{post.title}</h2>
-            <p>{post.summary}</p>
+          <article class={`card ${post.data.featured ? 'flagship' : ''}`}>
+            <span class="badge">{post.data.category}</span>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.summary}</p>
           </article>
         ))}
       </div>

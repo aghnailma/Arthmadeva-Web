@@ -1,36 +1,37 @@
-export type PublicationStatus = 'draft' | 'reviewed' | 'approved' | 'published';
+import { getCollection } from 'astro:content';
+import { getPublishedEntries, isPubliclyPublishable } from './governance';
 
-export interface PublishableData {
-  id: string;
-  slug: string;
-  status: PublicationStatus;
-  locale: 'en' | 'id';
+export { getPublishedEntries, isPubliclyPublishable };
+export type { PublicationStatus, PublishableData } from './governance';
+
+export async function getPublishedProjects(locale: 'en' | 'id' = 'en') {
+  const entries = await getCollection('projects');
+  return getPublishedEntries(entries, locale).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
 }
 
-/**
- * Fail-closed publication gate: only entries explicitly marked `published`
- * are eligible for public routes, indexes, feeds, or generated metadata.
- */
-export function isPubliclyPublishable<T extends PublishableData>(entry: { data: T }): boolean {
-  return entry.data.status === 'published';
+export async function getPublishedProjectBySlug(slug: string, locale: 'en' | 'id' = 'en') {
+  const projects = await getPublishedProjects(locale);
+  return projects.find((p) => p.data.slug === slug);
 }
 
-export function getPublishedEntries<T extends PublishableData>(entries: Array<{ data: T }>, locale: 'en' | 'id' = 'en') {
-  const seenSlugs = new Set<string>();
-  const seenIds = new Set<string>();
+export async function getPublishedCodex(locale: 'en' | 'id' = 'en') {
+  const entries = await getCollection('codex');
+  return getPublishedEntries(entries, locale).sort((a, b) => a.data.title.localeCompare(b.data.title));
+}
 
-  return entries.filter((entry) => {
-    if (seenIds.has(entry.data.id)) {
-      throw new Error(`Duplicate content id detected: "${entry.data.id}"`);
-    }
-    seenIds.add(entry.data.id);
+export async function getPublishedDevlog(locale: 'en' | 'id' = 'en') {
+  const entries = await getCollection('devlog');
+  return getPublishedEntries(entries, locale).sort(
+    (a, b) => (b.data.publishedAt?.getTime() ?? 0) - (a.data.publishedAt?.getTime() ?? 0),
+  );
+}
 
-    const localeSlug = `${entry.data.locale}:${entry.data.slug}`;
-    if (seenSlugs.has(localeSlug)) {
-      throw new Error(`Duplicate content slug detected: "${localeSlug}"`);
-    }
-    seenSlugs.add(localeSlug);
+export async function getPublishedRoadmap(locale: 'en' | 'id' = 'en') {
+  const entries = await getCollection('roadmap');
+  return getPublishedEntries(entries, locale).sort((a, b) => a.data.stepOrder - b.data.stepOrder);
+}
 
-    return isPubliclyPublishable(entry) && entry.data.locale === locale;
-  });
+export async function getPublishedMedia(locale: 'en' | 'id' = 'en') {
+  const entries = await getCollection('media');
+  return getPublishedEntries(entries, locale).sort((a, b) => a.data.title.localeCompare(b.data.title));
 }

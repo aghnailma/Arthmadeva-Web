@@ -1,26 +1,5 @@
 import assert from 'node:assert/strict';
-
-// Inline mirror of fail-closed governance logic for isolated fixture testing
-function isPubliclyPublishable(entry) {
-  return entry.data.status === 'published';
-}
-
-function getPublishedEntries(entries, locale = 'en') {
-  const seenSlugs = new Set();
-  const seenIds = new Set();
-  return entries.filter((entry) => {
-    if (seenIds.has(entry.data.id)) {
-      throw new Error(`Duplicate content id detected: "${entry.data.id}"`);
-    }
-    seenIds.add(entry.data.id);
-    const localeSlug = `${entry.data.locale}:${entry.data.slug}`;
-    if (seenSlugs.has(localeSlug)) {
-      throw new Error(`Duplicate content slug detected: "${localeSlug}"`);
-    }
-    seenSlugs.add(localeSlug);
-    return isPubliclyPublishable(entry) && entry.data.locale === locale;
-  });
-}
+import { getPublishedEntries, isPubliclyPublishable } from '../src/utils/governance.ts';
 
 let passed = 0;
 
@@ -35,6 +14,8 @@ const fixtures = [
 const enPublished = getPublishedEntries(fixtures, 'en');
 assert.equal(enPublished.length, 1);
 assert.equal(enPublished[0].data.id, '4');
+assert.equal(isPubliclyPublishable(fixtures[0]), false);
+assert.equal(isPubliclyPublishable(fixtures[3]), true);
 passed += 1;
 
 // 2. Empty collection handling
@@ -61,4 +42,4 @@ assert.throws(
 );
 passed += 1;
 
-console.log(`CONTENT SCHEMA & GOVERNANCE TESTS PASSED (${passed} test suites).`);
+console.log(`CONTENT GOVERNANCE TESTS PASSED (${passed} test suites against src/utils/governance.ts).`);

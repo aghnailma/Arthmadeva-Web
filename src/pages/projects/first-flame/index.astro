@@ -1,13 +1,18 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPublishedProjectBySlug } from '../../../utils/content';
 import { siteUrl } from '../../../utils/url';
+
+const project = await getPublishedProjectBySlug('first-flame', 'en');
+const title = project?.data.title ?? 'Breath of the First Flame';
+const devStatus = project?.data.developmentStatus ?? 'In early concept & worldbuilding';
 ---
-<BaseLayout title="Breath of the First Flame | Arthmadeva Interactive" description="Animated story in the ARVENDH universe.">
+<BaseLayout title={`${title} | Arthmadeva Interactive`} description="Animated story in the ARVENDH universe.">
   <div class="page-intro">
     <p class="eyebrow mystic-eyebrow">ARVENDH · ANIMATED STORY</p>
-    <h1 class="franchise-display">Breath of the First Flame</h1>
+    <h1 class="franchise-display">{title}</h1>
     <p>An animated story exploring the mythic origins of the ARVENDH world.</p>
-    <span class="badge">In early concept &amp; worldbuilding</span>
+    <span class="badge">{devStatus}</span>
   </div>
 
   <section>

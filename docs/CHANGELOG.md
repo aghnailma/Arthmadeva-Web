@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 04B
+
+- Connected Homepage, Projects, HOTA, First Flame, Universe, Devlog, Roadmap, and Media to Astro Content Collections via centralized publication-safe helpers (`src/utils/content.ts`, `src/utils/governance.ts`).
+- Removed redundant `src/data/projects.ts` after migrating all consumers to `getPublishedProjects()`.
+- Updated `tests/content-schema.mjs` to import and test `src/utils/governance.ts` directly.
+
 ## Unreleased - Phase 04A
 
 - Added Astro Content Collections (`src/content.config.ts`) with typed schemas for `projects`, `codex`, `devlog`, `roadmap`, and `media`.

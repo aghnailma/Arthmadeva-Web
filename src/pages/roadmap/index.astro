@@ -1,20 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedRoadmap } from '../../utils/content';
 
-const platforms = [
-  {
-    step: '01',
-    title: 'Windows',
-    status: 'Primary Target',
-    summary: 'Primary development target for Heart of the Ashes.',
-  },
-  {
-    step: '02',
-    title: 'Android',
-    status: 'Planned Expansion',
-    summary: 'Planned expansion, subject to technical validation.',
-  },
-];
+const platforms = await getPublishedRoadmap('en');
 ---
 <BaseLayout title="Roadmap | Arthmadeva Interactive" description="Our current platform priorities.">
   <div class="page-intro">
@@ -28,9 +16,9 @@ const platforms = [
     <div class="grid">
       {platforms.map((item) => (
         <article class="card">
-          <span class="badge">{item.step} · {item.status}</span>
-          <h3>{item.title}</h3>
-          <p>{item.summary}</p>
+          <span class="badge">{String(item.data.stepOrder).padStart(2, '0')} · {item.data.platformStatus}</span>
+          <h3>{item.data.title}</h3>
+          <p>{item.data.summary}</p>
         </article>
       ))}
     </div>

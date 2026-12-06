@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedMedia } from '../../utils/content';
 
+const mediaItems = await getPublishedMedia('en');
 const collections = [
   'Screenshots',
   'Concept Art',
@@ -18,11 +20,23 @@ const collections = [
   </div>
 
   <section aria-labelledby="media-library-heading">
-    <div class="empty-panel">
-      <span class="badge">Library Status: Empty</span>
-      <h2 id="media-library-heading">Media library</h2>
-      <p>Official media will be added when available and approved for public release.</p>
-    </div>
+    {mediaItems.length === 0 ? (
+      <div class="empty-panel">
+        <span class="badge">Library Status: Empty</span>
+        <h2 id="media-library-heading">Media library</h2>
+        <p>Official media will be added when available and approved for public release.</p>
+      </div>
+    ) : (
+      <div class="grid">
+        {mediaItems.map((item) => (
+          <article class="card">
+            <span class="badge">{item.data.mediaType}</span>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    )}
   </section>
 
   <section aria-labelledby="media-categories-heading">

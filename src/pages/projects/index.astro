@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { PROJECTS } from '../../data/projects';
+import { getPublishedProjects } from '../../utils/content';
 import { siteUrl } from '../../utils/url';
+
+const projects = await getPublishedProjects('en');
 ---
 <BaseLayout title="Projects | Arthmadeva Interactive" description="Games and animation from Arthmadeva Interactive.">
   <div class="page-intro">
@@ -12,13 +14,13 @@ import { siteUrl } from '../../utils/url';
   <section aria-labelledby="catalogue-heading">
     <h2 id="catalogue-heading" class="sr-only">Project catalogue</h2>
     <div class="projects">
-      {PROJECTS.map((project) => (
-        <article class={`card ${project.accent === 'ember' ? 'flagship' : 'mystic-card'}`}>
-          <span class="badge">{project.format}</span>
-          <h3 class="franchise-title">{project.title}</h3>
-          <p>{project.summary}</p>
-          <p class="status">{project.status}</p>
-          <a href={siteUrl(project.slug)}>Explore {project.title} &rarr;</a>
+      {projects.map((project) => (
+        <article class={`card ${project.data.accent === 'ember' ? 'flagship' : 'mystic-card'}`}>
+          <span class="badge">{project.data.format}</span>
+          <h3 class="franchise-title">{project.data.title}</h3>
+          <p>{project.data.summary}</p>
+          <p class="status">{project.data.developmentStatus}</p>
+          <a href={siteUrl(project.data.routeSlug)}>Explore {project.data.title} &rarr;</a>
         </article>
       ))}
     </div>
