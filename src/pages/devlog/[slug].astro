@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedDevlog } from '../../utils/content';
+import { siteUrl } from '../../utils/url';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedDevlog('en');
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={`${post.data.title} | Devlog | Arthmadeva Interactive`} description={post.data.summary}>
+  <article>
+    <div class="page-intro">
+      <p class="eyebrow">DEVLOG · {post.data.category}</p>
+      <h1>{post.data.title}</h1>
+      <p>{post.data.summary}</p>
+    </div>
+    <section>
+      <Content />
+      <p><a href={siteUrl('devlog/')}>&larr; Back to Devlog</a></p>
+    </section>
+  </article>
+</BaseLayout>

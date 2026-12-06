@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedCodex } from '../../utils/content';
+import { siteUrl } from '../../utils/url';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedCodex('en');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${entry.data.title} | Universe | Arthmadeva Interactive`} description={entry.data.summary}>
+  <article>
+    <div class="page-intro">
+      <p class="eyebrow">WORLD CODEX · {entry.data.category}</p>
+      <h1 class="franchise-display">{entry.data.title}</h1>
+      <p>{entry.data.summary}</p>
+    </div>
+    <section>
+      <Content />
+      <p><a href={siteUrl('universe/')}>&larr; Back to Universe</a></p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .franchise-display {
+    font-family: var(--font-display);
+  }
+</style>

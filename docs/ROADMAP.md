@@ -8,7 +8,7 @@
   - Phase 03B: Homepage & Project Experience
   - Phase 03C: Editorial & Universe Experience
   - Phase 03D: Studio Experience & Visual Polish
-- Phase 04 - Content Architecture & Collections:
+- Phase 04 - Content Architecture & Collections (completed):
   - Phase 04A: Content Foundation & Schema
   - Phase 04B: Data-driven Content Experience
   - Phase 04C: Editorial Workflow & Content QA

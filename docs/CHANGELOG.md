@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased - Phase 04C
+
+- Hardened fail-closed publication governance (`src/utils/governance.ts`) with future `publishedAt` rejection and `validateProjectRelationships()`.
+- Added static dynamic detail routes (`src/pages/universe/[slug].astro`, `src/pages/devlog/[slug].astro`) generating 0 pages when collections are empty.
+- Added Editorial Authoring Kit (`docs/EDITORIAL_AUTHORING.md` and `docs/templates/`).
+- Expanded `tests/content-schema.mjs` (10 assertions) and verified both root (`/`) and subpath (`/arthmadeva-test/`) production previews with Playwright (137 assertions each).
+
 ## Unreleased - Phase 04B
 
 - Connected Homepage, Projects, HOTA, First Flame, Universe, Devlog, Roadmap, and Media to Astro Content Collections via centralized publication-safe helpers (`src/utils/content.ts`, `src/utils/governance.ts`).
