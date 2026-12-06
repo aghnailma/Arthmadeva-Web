@@ -6,24 +6,31 @@ import { siteUrl } from '../../utils/url';
   <div class="page-intro">
     <p class="eyebrow">INDEPENDENT CREATIVITY</p>
     <h1>Support</h1>
-    <p>Support our journey in ways that work for you.</p>
+    <p>Support our journey through nonfinancial participation.</p>
   </div>
-  <section>
+
+  <section aria-labelledby="current-support">
+    <h2 id="current-support">Available Today</h2>
     <div class="grid">
       <article class="card">
+        <span class="badge">Available</span>
         <h3>Share our projects</h3>
-        <p>Help others discover our work.</p>
+        <p>Help others discover our work and the ARVENDH universe.</p>
+        <a href={siteUrl('projects/')}>View Projects &rarr;</a>
       </article>
       <article class="card">
+        <span class="badge">Available</span>
         <h3>Follow development</h3>
-        <p>Read official updates.</p>
-        <a href={siteUrl('devlog/')}>Explore &rarr;</a>
+        <p>Check official updates as they are published.</p>
+        <a href={siteUrl('devlog/')}>Explore Devlog &rarr;</a>
       </article>
       <article class="card">
+        <span class="badge">Future</span>
         <h3>Offer feedback</h3>
-        <p>Use official community channels when available.</p>
+        <p>Official community feedback channels will open when ready.</p>
+        <a href={siteUrl('community/')}>Community Status &rarr;</a>
       </article>
     </div>
-    <p>Financial support is not currently enabled.</p>
+    <p class="status">Financial support, donations, and crowdfunding are not currently enabled.</p>
   </section>
 </BaseLayout>

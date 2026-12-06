@@ -1,14 +1,38 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../utils/url';
+
+const pillars = [
+  { title: 'Imaginative Worlds', desc: 'Crafting original settings with coherent rules, history, and atmosphere.' },
+  { title: 'Meaningful Experiences', desc: 'Focusing on interactive storytelling and player journeys that resonate.' },
+  { title: 'Thoughtful Craftsmanship', desc: 'Building with care, restraint, and respect for technical foundations.' },
+  { title: 'Independent Creativity', desc: 'Pursuing original creative direction at a sustainable, deliberate pace.' },
+];
 ---
 <BaseLayout title="About | Arthmadeva Interactive" description="Independent creative studio from Indonesia.">
   <div class="page-intro">
     <p class="eyebrow">THE STUDIO</p>
     <h1>About</h1>
-    <p>Independent creative studio from Indonesia.</p>
+    <p>Arthmadeva Interactive is an independent creative studio from Indonesia.</p>
   </div>
-  <section>
-    <h2>Creating worlds. Inspiring journeys.</h2>
-    <p>We focus on games, imaginative worlds and storytelling.</p>
+
+  <section aria-labelledby="mission-heading">
+    <h2 id="mission-heading">Creating worlds. Inspiring journeys.</h2>
+    <p>We focus on games, imaginative worlds, and storytelling—developing original interactive experiences from the ground up.</p>
+  </section>
+
+  <section aria-labelledby="pillars-heading">
+    <p class="eyebrow">CREATIVE ASPIRATIONS</p>
+    <h2 id="pillars-heading">Studio Pillars</h2>
+    <div class="grid">
+      {pillars.map((pillar) => (
+        <article class="card">
+          <h3>{pillar.title}</h3>
+          <p>{pillar.desc}</p>
+        </article>
+      ))}
+    </div>
+    <p class="status">These pillars represent our creative direction and studio aspirations.</p>
+    <a href={siteUrl('projects/')}>Explore our Projects &rarr;</a>
   </section>
 </BaseLayout>

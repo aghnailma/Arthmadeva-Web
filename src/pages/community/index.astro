@@ -1,16 +1,55 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteUrl } from '../../utils/url';
+
+const pathways = [
+  { title: 'Projects', desc: 'Follow our active game and animation work in the ARVENDH universe.', href: siteUrl('projects/'), cta: 'View Projects' },
+  { title: 'Devlog', desc: 'Read official development updates when published.', href: siteUrl('devlog/'), cta: 'Open Devlog' },
+  { title: 'Support', desc: 'Discover nonfinancial ways to support our independent journey.', href: siteUrl('support/'), cta: 'Ways to Support' },
+];
 ---
 <BaseLayout title="Community | Arthmadeva Interactive" description="Follow the studio through official channels.">
   <div class="page-intro">
     <p class="eyebrow">CONNECT</p>
     <h1>Community</h1>
-    <p>Follow the studio through official channels.</p>
+    <p>Follow the studio through official channels and shared journeys.</p>
   </div>
-  <section>
-    <h2>Official channels</h2>
-    <p>Verified social links will be added here.</p>
-    <a href={siteUrl('support/')}>Ways to support</a>
+
+  <section aria-labelledby="channels-heading">
+    <div class="empty-panel">
+      <span class="badge">Channels Pending</span>
+      <h2 id="channels-heading">Official channels</h2>
+      <p>Verified social links will be added here once official studio accounts are established.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pathways-heading">
+    <p class="eyebrow">STAY CONNECTED</p>
+    <h2 id="pathways-heading">Where to Follow Along</h2>
+    <div class="grid">
+      {pathways.map((item) => (
+        <article class="card">
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+          <a href={item.href}>{item.cta} &rarr;</a>
+        </article>
+      ))}
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .empty-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .empty-panel h2 {
+    margin: 0;
+  }
+</style>

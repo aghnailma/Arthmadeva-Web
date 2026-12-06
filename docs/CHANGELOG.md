@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - Phase 03D
+
+- Redesigned `/about/`, `/community/`, `/support/`, and `/privacy/` with studio pillars (as aspirations), nonfinancial support clarity, and provisional privacy notice.
+- Expanded `tests/smoke.mjs` (137 assertions across all 12 routes x 5 viewports) and added `tests/validate-dist.mjs` (371 checks per build) for root and subpath production validation.
+
 ## Unreleased - Phase 03C
 
 - Redesigned `/universe/`, `/devlog/`, `/roadmap/`, and `/media/` using the Quiet Aether design system with honest empty states, extensible structures, and zero unapproved lore or fabricated media.

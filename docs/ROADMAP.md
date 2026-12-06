@@ -3,7 +3,7 @@
 - Phase 00 - Baseline audit: completed as static inspection; browser behavior and performance remain unverified.
 - Phase 01 - Foundation: completed (Astro foundation, tokens, documentation, telemetry-disabled wrapper, root/subpath build validation).
 - Phase 02 - Route migration: completed (02A Project routes, 02B Editorial routes, 02C Studio & Legal routes — all 12 routes migrated).
-- Phase 03 - Production UI/UX:
+- Phase 03 - Production UI/UX (completed):
   - Phase 03A: Global Design System & Website Shell
   - Phase 03B: Homepage & Project Experience
   - Phase 03C: Editorial & Universe Experience
