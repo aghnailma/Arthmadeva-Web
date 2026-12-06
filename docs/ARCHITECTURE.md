@@ -6,7 +6,7 @@ Astro, TypeScript, static generation, native CSS tokens, reusable components/lay
 
 ## Current implementation
 
-The Astro build includes Home, Projects, Heart of the Ashes, and Breath of the First Flame. `src/components`, `src/layouts`, `src/styles`, and `src/utils` provide shared foundations. `public/assets` holds exact copies of the official originals. Legacy prototype files remain at repository root and are not part of the Astro build. Links to unmigrated routes are temporarily absent. It is not a complete website.
+The Astro build includes Home, Projects, Heart of the Ashes, Breath of the First Flame, Universe, Devlog, Roadmap, and Media. `src/components`, `src/layouts`, `src/styles`, and `src/utils` provide shared foundations. `public/assets` holds exact copies of the official originals. Legacy prototype files remain at repository root and are not part of the Astro build. Links to unmigrated routes are temporarily absent. It is not a complete website.
 
 `SITE_BASE` configures the deployment path and defaults to `/`. `SITE_URL` is optional until the real origin is confirmed. Internal URLs use the base-aware helper. No deployment workflow is enabled.
 

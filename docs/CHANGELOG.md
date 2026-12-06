@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - Phase 02B
+
+- Migrated `/universe/`, `/devlog/`, `/roadmap/`, and `/media/` to Astro with honest empty states and a no-JavaScript fallback for Universe filtering.
+- Restored main and footer navigation links to all eight implemented routes.
+
 ## Unreleased - Phase 02A
 
 - Migrated the project index and two project pages; restored navigation to implemented routes.

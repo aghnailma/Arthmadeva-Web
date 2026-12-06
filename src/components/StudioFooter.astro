@@ -1,6 +1,20 @@
 ---
 import Container from './Container.astro';
 import { siteUrl } from '../utils/url';
+const footerLinks = [
+  { href: siteUrl('roadmap/'), label: 'Roadmap' },
+  { href: siteUrl('media/'), label: 'Media' },
+];
 ---
-<footer><Container><img src={siteUrl('assets/wordmark.jpg')} alt="Arthmadeva Interactive" width="200" /><p>&copy; 2026 Arthmadeva Interactive.</p></Container></footer>
-<style>footer{background:#000;padding-block:2rem}</style>
+<footer>
+  <Container>
+    <img src={siteUrl('assets/wordmark.jpg')} alt="Arthmadeva Interactive" width="200" />
+    <nav class="footer-links" aria-label="Footer navigation">
+      {footerLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+    <p>&copy; 2026 Arthmadeva Interactive.</p>
+  </Container>
+</footer>
+<style>footer{background:#000;padding-block:2rem}.footer-links{display:flex;flex-wrap:wrap;gap:1rem;margin-block:1rem}.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-muted)}</style>
