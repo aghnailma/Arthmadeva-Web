@@ -10,4 +10,5 @@ dist/
 coverage/
 playwright-report/
 test-results/
+tests/screenshots/
 arthmadeva-production-v*.zip
