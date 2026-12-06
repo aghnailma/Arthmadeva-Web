@@ -1,8 +1,49 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCards from '../../components/ProjectCards.astro';
+import { PROJECTS } from '../../data/projects';
+import { siteUrl } from '../../utils/url';
 ---
 <BaseLayout title="Projects | Arthmadeva Interactive" description="Games and animation from Arthmadeva Interactive.">
-  <div class="page-intro"><p class="eyebrow">OUR WORK</p><h1>Projects</h1><p>Explore our games and animated stories.</p></div>
-  <ProjectCards headingLevel="h2" />
+  <div class="page-intro">
+    <p class="eyebrow">OUR WORK</p>
+    <h1>Projects</h1>
+    <p>Explore our games and animated stories set in the ARVENDH universe.</p>
+  </div>
+  <section aria-labelledby="catalogue-heading">
+    <h2 id="catalogue-heading" class="sr-only">Project catalogue</h2>
+    <div class="projects">
+      {PROJECTS.map((project) => (
+        <article class={`card ${project.accent === 'ember' ? 'flagship' : 'mystic-card'}`}>
+          <span class="badge">{project.format}</span>
+          <h3 class="franchise-title">{project.title}</h3>
+          <p>{project.summary}</p>
+          <p class="status">{project.status}</p>
+          <a href={siteUrl(project.slug)}>Explore {project.title} &rarr;</a>
+        </article>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .franchise-title {
+    font-family: var(--font-display);
+  }
+  .mystic-card {
+    border-top: 3px solid var(--color-mystic);
+  }
+  .mystic-card .franchise-title {
+    color: var(--color-mystic);
+  }
+</style>

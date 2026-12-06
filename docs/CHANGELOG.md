@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 03B
+
+- Added Playwright isolated Chromium smoke test suite (`tests/smoke.mjs`).
+- Integrated locally bundled SIL OFL-1.1 WOFF2 fonts (`@fontsource/space-grotesk`, `@fontsource/inter`, `@fontsource/ibm-plex-mono`, `@fontsource/cinzel`).
+- Redesigned Homepage (`src/pages/index.astro`) and upgraded Project catalogue (`src/data/projects.ts`) and project pages (`/projects/`, `/projects/hota/`, `/projects/first-flame/`).
+
 ## Unreleased - Phase 03A
 
 - Upgraded `tokens.css` and `global.css` with the Quiet Aether production palette, franchise accents, motion tokens, reduced-motion support, and shared UI primitives.

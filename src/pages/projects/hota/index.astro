@@ -1,11 +1,50 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../../utils/url';
 ---
-<BaseLayout title="Heart of the Ashes | Arthmadeva Interactive" description="A fantasy and magitech action RPG in development.">
-  <div class="page-intro"><p class="eyebrow">ARVENDH &middot; ACTION RPG</p><h1>Heart of the Ashes</h1><p>A pre-modern fantasy and magitech action RPG exploring ancient mysteries and nature restoration.</p></div>
-  <section><h2>Development direction</h2><div class="grid">
-    <article class="card"><h3>Action RPG</h3><p>Single-player adventure with accessible combat and room for mastery.</p></article>
-    <article class="card"><h3>Nature restoration</h3><p>Explore themes of renewal and the natural world.</p></article>
-    <article class="card"><h3>Platforms</h3><p>Windows is the primary target. Android is planned.</p></article>
-  </div><p class="status">In development. No release date announced.</p></section>
+<BaseLayout title="Heart of the Ashes | Arthmadeva Interactive" description="Flagship action-adventure RPG in the ARVENDH universe.">
+  <div class="page-intro">
+    <p class="eyebrow ember-eyebrow">ARVENDH · FLAGSHIP GAME</p>
+    <h1 class="franchise-display">Heart of the Ashes</h1>
+    <p>An action-adventure RPG set in the ARVENDH universe.</p>
+    <span class="badge">In active early development</span>
+  </div>
+
+  <section>
+    <div class="abstract-visual ember-visual" aria-hidden="true">
+      <span class="visual-label">ARVENDH // HEART OF THE ASHES</span>
+    </div>
+    <h2>Platform &amp; Direction</h2>
+    <p>Primary development target: Windows. Android is planned as a future expansion, subject to technical validation. No release dates are announced.</p>
+    <a href={siteUrl('projects/')}>&larr; Back to Projects</a>
+  </section>
 </BaseLayout>
+
+<style>
+  .ember-eyebrow,
+  .franchise-display {
+    color: var(--color-ember);
+  }
+  .franchise-display {
+    font-family: var(--font-display);
+  }
+  .abstract-visual {
+    height: 180px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .ember-visual {
+    background: radial-gradient(circle at 25% 35%, rgba(217, 173, 104, 0.22), rgba(17, 28, 44, 0.95) 70%);
+    border-top: 3px solid var(--color-ember);
+  }
+  .visual-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+</style>

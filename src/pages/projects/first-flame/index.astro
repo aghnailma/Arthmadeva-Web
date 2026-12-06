@@ -1,7 +1,50 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { siteUrl } from '../../../utils/url';
 ---
-<BaseLayout title="Breath of the First Flame | Arthmadeva Interactive" description="An animated ARVENDH prequel.">
-  <div class="page-intro"><p class="eyebrow">ARVENDH &middot; ANIMATED PREQUEL</p><h1>Breath of the First Flame</h1><p>A short animated prequel set in the ARVENDH universe.</p></div>
-  <section><h2>About the project</h2><p>Further story details and official media will be published when ready.</p></section>
+<BaseLayout title="Breath of the First Flame | Arthmadeva Interactive" description="Animated story in the ARVENDH universe.">
+  <div class="page-intro">
+    <p class="eyebrow mystic-eyebrow">ARVENDH · ANIMATED STORY</p>
+    <h1 class="franchise-display">Breath of the First Flame</h1>
+    <p>An animated story exploring the mythic origins of the ARVENDH world.</p>
+    <span class="badge">In early concept &amp; worldbuilding</span>
+  </div>
+
+  <section>
+    <div class="abstract-visual mystic-visual" aria-hidden="true">
+      <span class="visual-label">ARVENDH // BREATH OF THE FIRST FLAME</span>
+    </div>
+    <h2>Project Status</h2>
+    <p>Currently in early concept and worldbuilding. Official media and production updates will be shared when approved. No release dates are announced.</p>
+    <a href={siteUrl('projects/')}>&larr; Back to Projects</a>
+  </section>
 </BaseLayout>
+
+<style>
+  .mystic-eyebrow,
+  .franchise-display {
+    color: var(--color-mystic);
+  }
+  .franchise-display {
+    font-family: var(--font-display);
+  }
+  .abstract-visual {
+    height: 180px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .mystic-visual {
+    background: radial-gradient(circle at 75% 35%, rgba(179, 162, 227, 0.22), rgba(17, 28, 44, 0.95) 70%);
+    border-top: 3px solid var(--color-mystic);
+  }
+  .visual-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+</style>
