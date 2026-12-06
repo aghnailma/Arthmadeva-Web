@@ -54,3 +54,14 @@ export function validateProjectRelationships<T extends PublishableData>(
     }
   }
 }
+
+export function validateTranslationRelationships<T extends PublishableData>(entries: Array<{ data: T }>) {
+  const seen = new Set<string>();
+  for (const entry of entries) {
+    const key = `${entry.data.locale}:${entry.data.translationKey}`;
+    if (seen.has(key)) {
+      throw new Error(`Duplicate translationKey for locale "${key}" in entry "${entry.data.id}"`);
+    }
+    seen.add(key);
+  }
+}

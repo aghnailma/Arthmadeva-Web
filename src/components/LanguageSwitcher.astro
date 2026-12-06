@@ -1,0 +1,52 @@
+---
+import { LOCALE_LABELS, type Locale } from '../i18n/locales';
+import { resolveEquivalentRoute } from '../i18n/routing';
+
+interface Props {
+  currentLocale?: Locale;
+  availableLocales?: Locale[];
+}
+
+const { currentLocale = 'en', availableLocales = ['en'] } = Astro.props;
+const base = import.meta.env.BASE_URL ?? '/';
+const visibleLocales = availableLocales.filter((loc) => loc === 'en' || availableLocales.includes(loc));
+---
+{visibleLocales.length > 1 && (
+  <nav class="lang-switcher" aria-label="Language selection">
+    {visibleLocales.map((loc) => (
+      <a
+        href={resolveEquivalentRoute(Astro.url.pathname, loc, base)}
+        aria-current={loc === currentLocale ? 'true' : undefined}
+        lang={loc}
+        hreflang={loc}
+      >
+        {LOCALE_LABELS[loc]}
+      </a>
+    ))}
+  </nav>
+)}
+
+<style>
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .lang-switcher a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+  .lang-switcher a[aria-current='true'] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>

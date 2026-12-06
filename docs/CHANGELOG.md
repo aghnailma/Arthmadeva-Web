@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 05A
+
+- Established typed internationalization foundation (`src/i18n/locales.ts`, `src/i18n/dictionaries.ts`, `src/i18n/routing.ts`, `src/components/LanguageSwitcher.astro`) with `en` (default) and `id` (`/id/`).
+- Added `validateTranslationRelationships()` in `src/utils/governance.ts`, missing editorial templates (`projects`, `roadmap`, `translation`), and `docs/LOCALIZATION_STYLE_GUIDE.md`.
+- Added `tests/i18n.mjs` (67 assertions) and verified root and subpath builds.
+
 ## Unreleased - Phase 04C
 
 - Hardened fail-closed publication governance (`src/utils/governance.ts`) with future `publishedAt` rejection and `validateProjectRelationships()`.
