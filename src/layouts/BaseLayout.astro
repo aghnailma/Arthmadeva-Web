@@ -14,7 +14,14 @@ import StudioHeader from '../components/StudioHeader.astro';
 import StudioFooter from '../components/StudioFooter.astro';
 import Container from '../components/Container.astro';
 import { siteUrl } from '../utils/url';
-interface Props { title: string; description: string; lang?: 'en' | 'id' }
-const { title, description, lang = 'en' } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'id';
+  alternateUrls?: Partial<Record<'en' | 'id', string>>;
+}
+const { title, description, lang = 'en', alternateUrls } = Astro.props;
+const rawSite = import.meta.env.SITE;
+const isProductionOrigin = Boolean(rawSite && !/localhost|127\.0\.0\.1|example\.com/i.test(rawSite));
 ---
-<!doctype html><html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="description" content={description} /><title>{title}</title><link rel="icon" href={siteUrl('assets/symbol.png')} /></head><body><SkipLink lang={lang} /><StudioHeader lang={lang} /><Container as="main" id="main" tabindex={-1}><slot /></Container><StudioFooter lang={lang} /></body></html>
+<!doctype html><html lang={lang}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="description" content={description} /><title>{title}</title><link rel="icon" href={siteUrl('assets/symbol.png')} />{isProductionOrigin && <link rel="canonical" href={new URL(Astro.url.pathname, rawSite).toString()} />}{isProductionOrigin && alternateUrls?.en && <link rel="alternate" hreflang="en" href={new URL(alternateUrls.en, rawSite).toString()} />}{isProductionOrigin && alternateUrls?.id && <link rel="alternate" hreflang="id" href={new URL(alternateUrls.id, rawSite).toString()} />}{isProductionOrigin && alternateUrls?.en && <link rel="alternate" hreflang="x-default" href={new URL(alternateUrls.en, rawSite).toString()} />}</head><body><SkipLink lang={lang} /><StudioHeader lang={lang} alternateUrls={alternateUrls} /><Container as="main" id="main" tabindex={-1}><slot /></Container><StudioFooter lang={lang} /></body></html>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getPublishedCodex } from '../../../utils/content';
+import { getPublishedCodex, getPublishedCounterparts } from '../../../utils/content';
 import { siteUrl } from '../../../utils/url';
 import { render } from 'astro:content';
 
@@ -14,8 +14,9 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const alternateUrls = await getPublishedCounterparts('codex', entry.data.translationKey, import.meta.env.BASE_URL ?? '/');
 ---
-<BaseLayout lang="id" title={`${entry.data.title} | Semesta | Arthmadeva Interactive`} description={entry.data.summary}>
+<BaseLayout lang="id" title={`${entry.data.title} | Semesta | Arthmadeva Interactive`} description={entry.data.summary} alternateUrls={alternateUrls}>
   <article>
     <div class="page-intro">
       <p class="eyebrow">KODEKS DUNIA · {entry.data.category}</p>

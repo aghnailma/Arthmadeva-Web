@@ -1,21 +1,32 @@
 ---
+import { getDictionary } from '../i18n/dictionaries';
 import { LOCALE_LABELS, type Locale } from '../i18n/locales';
 import { resolveEquivalentRoute } from '../i18n/routing';
 
 interface Props {
   currentLocale?: Locale;
   availableLocales?: Locale[];
+  alternateUrls?: Partial<Record<Locale, string>>;
 }
 
-const { currentLocale = 'en', availableLocales = ['en'] } = Astro.props;
+const { currentLocale = 'en', availableLocales = ['en', 'id'], alternateUrls } = Astro.props;
+const t = getDictionary(currentLocale);
 const base = import.meta.env.BASE_URL ?? '/';
-const visibleLocales = availableLocales.filter((loc) => loc === 'en' || availableLocales.includes(loc));
+
+const entries = alternateUrls
+  ? (['en', 'id'] as const)
+      .filter((loc) => Boolean(alternateUrls[loc]))
+      .map((loc) => ({ loc, href: alternateUrls[loc]! }))
+  : availableLocales.map((loc) => ({
+      loc,
+      href: resolveEquivalentRoute(Astro.url.pathname, loc, base),
+    }));
 ---
-{visibleLocales.length > 1 && (
-  <nav class="lang-switcher" aria-label="Language selection">
-    {visibleLocales.map((loc) => (
+{entries.length > 1 && (
+  <nav class="lang-switcher" aria-label={t.a11y.languageSwitcher}>
+    {entries.map(({ loc, href }) => (
       <a
-        href={resolveEquivalentRoute(Astro.url.pathname, loc, base)}
+        href={href}
         aria-current={loc === currentLocale ? 'true' : undefined}
         lang={loc}
         hreflang={loc}
@@ -37,6 +48,7 @@ const visibleLocales = availableLocales.filter((loc) => loc === 'en' || availabl
     align-items: center;
     justify-content: center;
     min-height: 44px;
+    min-width: 44px;
     padding: 0.25rem 0.6rem;
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-sm);

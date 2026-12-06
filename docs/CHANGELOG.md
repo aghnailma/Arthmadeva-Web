@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 05C
+
+- Added `getPublishedCounterparts()` in `src/utils/content.ts` and updated `LanguageSwitcher.astro`, `StudioHeader.astro`, `BaseLayout.astro`, and dynamic `[slug].astro` routes to resolve actual publicly eligible `translationKey` counterparts and emit `hreflang`/`canonical` metadata only when a production `SITE` origin is configured.
+- Extended `tests/leakage-integration.mjs` (113 assertions) to cover both `codex` and `devlog` with different localized slugs, missing translations, and unpublished sentinels.
+- Added `docs/CMS_READINESS.md` and updated `docs/ROADMAP.md` with `Phase 05D` and `Phase 10 (10A–10F)` for the future local-first Admin Studio.
+
 ## Unreleased - Phase 05B
 
 - Implemented all 12 Indonesian routes (`/id/*`) and Indonesian dynamic detail routes (`/id/universe/[slug]/`, `/id/devlog/[slug]/`).

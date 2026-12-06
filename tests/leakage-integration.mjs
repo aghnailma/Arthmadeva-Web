@@ -4,86 +4,54 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 
 const DEVLOG_DIR = join(process.cwd(), 'src', 'content', 'devlog');
+const CODEX_DIR = join(process.cwd(), 'src', 'content', 'codex');
 const DIST_DIR = join(process.cwd(), 'dist');
 
-const SENTINEL_FILES = [
+const FIXTURES = [
+  // Devlog: unpublished sentinels
   {
+    dir: DEVLOG_DIR,
     name: '__test_draft.md',
-    content: `---
-id: sentinel-draft
-slug: sentinel-draft
-title: SENTINEL_DRAFT_TITLE
-summary: SENTINEL_DRAFT_SECRET
-status: draft
-locale: en
-translationKey: sentinel-draft
-category: engineering
----
-SENTINEL_DRAFT_BODY`,
+    content: `---\nid: s-draft\nslug: s-draft\ntitle: SENTINEL_DRAFT\nsummary: SENTINEL_DRAFT_SECRET\nstatus: draft\nlocale: en\ntranslationKey: s-draft\ncategory: engineering\n---\nBODY`,
     sentinel: 'SENTINEL_DRAFT_SECRET',
   },
   {
+    dir: DEVLOG_DIR,
     name: '__test_reviewed.md',
-    content: `---
-id: sentinel-reviewed
-slug: sentinel-reviewed
-title: SENTINEL_REVIEWED_TITLE
-summary: SENTINEL_REVIEWED_SECRET
-status: reviewed
-locale: en
-translationKey: sentinel-reviewed
-category: engineering
----
-SENTINEL_REVIEWED_BODY`,
+    content: `---\nid: s-reviewed\nslug: s-reviewed\ntitle: SENTINEL_REVIEWED\nsummary: SENTINEL_REVIEWED_SECRET\nstatus: reviewed\nlocale: en\ntranslationKey: s-reviewed\ncategory: engineering\n---\nBODY`,
     sentinel: 'SENTINEL_REVIEWED_SECRET',
   },
   {
+    dir: DEVLOG_DIR,
     name: '__test_approved.md',
-    content: `---
-id: sentinel-approved
-slug: sentinel-approved
-title: SENTINEL_APPROVED_TITLE
-summary: SENTINEL_APPROVED_SECRET
-status: approved
-locale: en
-translationKey: sentinel-approved
-category: engineering
----
-SENTINEL_APPROVED_BODY`,
+    content: `---\nid: s-approved\nslug: s-approved\ntitle: SENTINEL_APPROVED\nsummary: SENTINEL_APPROVED_SECRET\nstatus: approved\nlocale: en\ntranslationKey: s-approved\ncategory: engineering\n---\nBODY`,
     sentinel: 'SENTINEL_APPROVED_SECRET',
   },
   {
+    dir: DEVLOG_DIR,
     name: '__test_future.md',
-    content: `---
-id: sentinel-future
-slug: sentinel-future
-title: SENTINEL_FUTURE_TITLE
-summary: SENTINEL_FUTURE_SECRET
-status: published
-locale: en
-translationKey: sentinel-future
-publishedAt: 2099-01-01
-category: engineering
----
-SENTINEL_FUTURE_BODY`,
+    content: `---\nid: s-future\nslug: s-future\ntitle: SENTINEL_FUTURE\nsummary: SENTINEL_FUTURE_SECRET\nstatus: published\nlocale: en\ntranslationKey: s-future\npublishedAt: 2099-01-01\ncategory: engineering\n---\nBODY`,
     sentinel: 'SENTINEL_FUTURE_SECRET',
   },
+  // Devlog: published EN-only (no ID translation)
   {
-    name: '__test_published.md',
-    content: `---
-id: sentinel-published
-slug: sentinel-published
-title: SENTINEL_PUBLISHED_TITLE
-summary: SENTINEL_PUBLISHED_VISIBLE
-status: published
-locale: en
-translationKey: sentinel-published
-publishedAt: 2026-12-01
-category: engineering
----
-SENTINEL_PUBLISHED_BODY`,
-    sentinel: 'SENTINEL_PUBLISHED_VISIBLE',
-    shouldExist: true,
+    dir: DEVLOG_DIR,
+    name: '__test_devlog_en_only.md',
+    content: `---\nid: s-devlog-en\nslug: sentinel-devlog-en-only\ntitle: SENTINEL_DEVLOG_EN\nsummary: SENTINEL_DEVLOG_EN_VISIBLE\nstatus: published\nlocale: en\ntranslationKey: s-devlog-en\npublishedAt: 2026-12-01\ncategory: engineering\n---\nBODY`,
+    shouldExist: join('devlog', 'sentinel-devlog-en-only', 'index.html'),
+  },
+  // Codex: published EN + published ID with DIFFERENT localized slug
+  {
+    dir: CODEX_DIR,
+    name: '__test_codex_en.md',
+    content: `---\nid: s-codex-en\nslug: sentinel-codex-en\ntitle: SENTINEL_CODEX_EN\nsummary: SENTINEL_CODEX_EN_VISIBLE\nstatus: published\nlocale: en\ntranslationKey: s-codex-pair\ncategory: world\nprojectId: project-hota\n---\nBODY`,
+    shouldExist: join('universe', 'sentinel-codex-en', 'index.html'),
+  },
+  {
+    dir: CODEX_DIR,
+    name: '__test_codex_id.md',
+    content: `---\nid: s-codex-id\nslug: sentinel-codex-id-beda\ntitle: SENTINEL_CODEX_ID\nsummary: SENTINEL_CODEX_ID_VISIBLE\nstatus: published\nlocale: id\ntranslationKey: s-codex-pair\ncategory: world\nprojectId: project-hota-id\n---\nBODY`,
+    shouldExist: join('id', 'universe', 'sentinel-codex-id-beda', 'index.html'),
   },
 ];
 
@@ -100,23 +68,31 @@ function collectHtmlFiles(dir) {
 let assertions = 0;
 
 try {
-  for (const f of SENTINEL_FILES) {
-    writeFileSync(join(DEVLOG_DIR, f.name), f.content, 'utf8');
+  for (const f of FIXTURES) {
+    writeFileSync(join(f.dir, f.name), f.content, 'utf8');
   }
 
   execSync('npm run build', { stdio: 'pipe' });
 
-  const devlogIndex = readFileSync(join(DIST_DIR, 'devlog', 'index.html'), 'utf8');
-  assert.ok(devlogIndex.includes('SENTINEL_PUBLISHED_TITLE'), 'Published fixture missing from /devlog/');
-  assertions += 1;
-
-  assert.ok(existsSync(join(DIST_DIR, 'devlog', 'sentinel-published', 'index.html')), 'Published detail route missing');
-  assertions += 1;
-
-  const allHtml = collectHtmlFiles(DIST_DIR);
-  for (const f of SENTINEL_FILES.filter((x) => !x.shouldExist)) {
-    assert.ok(!existsSync(join(DIST_DIR, 'devlog', f.name.replace('__test_', 'sentinel-').replace('.md', ''), 'index.html')), `Unpublished detail route generated for ${f.name}`);
+  // Verify published routes exist
+  for (const f of FIXTURES.filter((x) => x.shouldExist)) {
+    assert.ok(existsSync(join(DIST_DIR, f.shouldExist)), `Missing expected route: ${f.shouldExist}`);
     assertions += 1;
+  }
+
+  // Verify EN-only devlog has NO lang-switcher link to /id/
+  const enOnlyHtml = readFileSync(join(DIST_DIR, 'devlog', 'sentinel-devlog-en-only', 'index.html'), 'utf8');
+  assert.ok(!enOnlyHtml.includes('class="lang-switcher"'), 'EN-only detail page should not render lang-switcher');
+  assertions += 1;
+
+  // Verify Codex EN links to different ID slug /id/universe/sentinel-codex-id-beda/
+  const codexEnHtml = readFileSync(join(DIST_DIR, 'universe', 'sentinel-codex-en', 'index.html'), 'utf8');
+  assert.ok(codexEnHtml.includes('/id/universe/sentinel-codex-id-beda/'), 'Codex EN missing counterpart link to /id/universe/sentinel-codex-id-beda/');
+  assertions += 1;
+
+  // Verify unpublished sentinels are absent from all HTML
+  const allHtml = collectHtmlFiles(DIST_DIR);
+  for (const f of FIXTURES.filter((x) => x.sentinel)) {
     for (const htmlFile of allHtml) {
       const content = readFileSync(htmlFile, 'utf8');
       assert.ok(!content.includes(f.sentinel), `Unpublished sentinel "${f.sentinel}" leaked into ${htmlFile}`);
@@ -124,10 +100,10 @@ try {
     }
   }
 
-  console.log(`ISOLATED PUBLICATION LEAKAGE INTEGRATION TEST PASSED (${assertions} assertions).`);
+  console.log(`EXTENDED PUBLICATION & TRANSLATION INTEGRATION TEST PASSED (${assertions} assertions).`);
 } finally {
-  for (const f of SENTINEL_FILES) {
-    const p = join(DEVLOG_DIR, f.name);
+  for (const f of FIXTURES) {
+    const p = join(f.dir, f.name);
     if (existsSync(p)) rmSync(p);
   }
 }

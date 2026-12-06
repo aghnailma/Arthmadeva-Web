@@ -35,3 +35,23 @@ export async function getPublishedMedia(locale: 'en' | 'id' = 'en') {
   const entries = await getCollection('media');
   return getPublishedEntries(entries, locale).sort((a, b) => a.data.title.localeCompare(b.data.title));
 }
+
+export async function getPublishedCounterparts(
+  collection: 'codex' | 'devlog',
+  translationKey: string,
+  base: string = '/',
+): Promise<Partial<Record<'en' | 'id', string>>> {
+  const normBase = base.replace(/\/?$/, '/');
+  const routePrefix = collection === 'codex' ? 'universe' : 'devlog';
+  const result: Partial<Record<'en' | 'id', string>> = {};
+
+  for (const loc of ['en', 'id'] as const) {
+    const entries = await getCollection(collection);
+    const match = getPublishedEntries(entries, loc).find((e) => e.data.translationKey === translationKey);
+    if (match) {
+      const locPrefix = loc === 'en' ? '' : 'id/';
+      result[loc] = `${normBase}${locPrefix}${routePrefix}/${match.data.slug}/`;
+    }
+  }
+  return result;
+}

@@ -8,8 +8,9 @@ import { siteUrl } from '../utils/url';
 
 interface Props {
   lang?: Locale;
+  alternateUrls?: Partial<Record<Locale, string>>;
 }
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', alternateUrls } = Astro.props;
 const base = import.meta.env.BASE_URL ?? '/';
 ---
 <header class="site-header">
@@ -21,7 +22,7 @@ const base = import.meta.env.BASE_URL ?? '/';
       </a>
       <div class="header-controls">
         <PrimaryNavigation lang={lang} />
-        <LanguageSwitcher currentLocale={lang} availableLocales={['en', 'id']} />
+        <LanguageSwitcher currentLocale={lang} availableLocales={['en', 'id']} alternateUrls={alternateUrls} />
       </div>
     </div>
   </Container>
