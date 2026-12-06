@@ -1,0 +1,16 @@
+{
+  "mainNav": [
+    { "key": "home", "path": "" },
+    { "key": "projects", "path": "projects/" },
+    { "key": "universe", "path": "universe/" },
+    { "key": "devlog", "path": "devlog/" },
+    { "key": "about", "path": "about/" }
+  ],
+  "footerNav": [
+    { "key": "roadmap", "path": "roadmap/" },
+    { "key": "media", "path": "media/" },
+    { "key": "community", "path": "community/" },
+    { "key": "support", "path": "support/" },
+    { "key": "privacy", "path": "privacy/" }
+  ]
+}

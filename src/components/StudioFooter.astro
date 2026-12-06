@@ -4,6 +4,7 @@ import { getDictionary } from '../i18n/dictionaries';
 import type { Locale } from '../i18n/locales';
 import { localizedUrl } from '../i18n/routing';
 import { siteUrl } from '../utils/url';
+import navConfig from '../content/site/navigation.json';
 
 interface Props {
   lang?: Locale;
@@ -12,13 +13,10 @@ const { lang = 'en' } = Astro.props;
 const t = getDictionary(lang);
 const base = import.meta.env.BASE_URL ?? '/';
 
-const footerLinks = [
-  { href: localizedUrl('roadmap/', lang, base), label: t.nav.roadmap },
-  { href: localizedUrl('media/', lang, base), label: t.nav.media },
-  { href: localizedUrl('community/', lang, base), label: t.nav.community },
-  { href: localizedUrl('support/', lang, base), label: t.nav.support },
-  { href: localizedUrl('privacy/', lang, base), label: t.nav.privacy },
-];
+const footerLinks = navConfig.footerNav.map((item) => ({
+  href: localizedUrl(item.path, lang, base),
+  label: t.nav[item.key as keyof typeof t.nav],
+}));
 ---
 <footer class="site-footer">
   <Container>

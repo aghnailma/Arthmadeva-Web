@@ -3,7 +3,8 @@
 ## 1. Supported Data Models
 
 - **Pages (`src/content/pages/{en,id}/*.json`)**: Validated by `structuredPageSchema` (`src/schemas/pages.ts`) and `contentBlockSchema` (`src/schemas/blocks.ts`).
-- **Collections (`src/content/{projects,codex,devlog,roadmap,media}/*.md`)**: Validated by `src/content.config.ts`.
+- **Navigation (`src/content/site/navigation.json`)**: Serializable `mainNav` and `footerNav` route/label keys consumed by `PrimaryNavigation.astro` and `StudioFooter.astro`.
+- **Collections (`src/content/{projects,codex,devlog,roadmap,media}/*.md`)**: Validated by `src/content.config.ts` (using `generateId` so EN/ID entries share clean public `slug`s without `glob-loader` collisions).
 - **Site Config (`src/config/site.ts`)**: Studio identity, taglines, descriptions, locale config, and public feature flags.
 
 ## 2. Editing Boundaries

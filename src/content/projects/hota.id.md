@@ -1,6 +1,6 @@
 ---
 id: project-hota-id
-slug: hota-id
+slug: hota
 title: Heart of the Ashes
 summary: RPG aksi-petualangan yang berlatar di semesta ARVENDH. Target utama adalah Windows, dengan Android direncanakan bergantung pada validasi teknis.
 status: published

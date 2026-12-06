@@ -1,6 +1,6 @@
 ---
 id: project-first-flame-id
-slug: first-flame-id
+slug: first-flame
 title: Breath of the First Flame
 summary: Kisah animasi yang menelusuri asal-usul mitis dunia ARVENDH.
 status: published

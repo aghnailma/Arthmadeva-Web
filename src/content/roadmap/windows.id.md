@@ -1,6 +1,6 @@
 ---
 id: roadmap-windows-id
-slug: windows-id
+slug: windows
 title: Windows
 summary: Target pengembangan utama untuk Heart of the Ashes.
 status: published

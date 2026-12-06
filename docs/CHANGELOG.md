@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 05D Closure Gate
+
+- Moved `mainNav` and `footerNav` to serializable `src/content/site/navigation.json` consumed by `PrimaryNavigation.astro` and `StudioFooter.astro`.
+- Added `generateId` in `src/content.config.ts` so Indonesian collection entries preserve clean public `slug`s (`hota`, `first-flame`, `windows`, `android`) without `glob-loader` warnings.
+- Expanded `tests/editing-acceptance.mjs` (9 assertions) to cover metadata, localized content, section reordering/visibility, variants, navigation JSON editing, and negative rejection of hidden required sections and unpublished references.
+
 ## Unreleased - Phase 05D.3
 
 - Migrated `/about/`, `/id/about/`, `/community/`, `/id/community/`, `/support/`, `/id/support/`, `/privacy/`, and `/id/privacy/` to structured JSON + `ModularPage.astro`.

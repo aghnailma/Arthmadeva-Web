@@ -19,7 +19,7 @@ const baseFields = {
 };
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     ...baseFields,
     franchise: z.string().min(1),
@@ -53,7 +53,7 @@ const devlog = defineCollection({
 });
 
 const roadmap = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/roadmap' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/roadmap', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     ...baseFields,
     stepOrder: z.number().int().positive(),
