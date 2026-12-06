@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from './BlockRenderer.astro';
+import type { StructuredPage } from '../schemas/pages';
+
+interface Props {
+  page: StructuredPage;
+}
+
+const { page } = Astro.props;
+const visibleSections = page.sections.filter((s) => s.visible);
+---
+<BaseLayout lang={page.locale} title={page.title} description={page.description}>
+  {visibleSections.map((section) => (
+    <BlockRenderer block={section.block} lang={page.locale} />
+  ))}
+</BaseLayout>

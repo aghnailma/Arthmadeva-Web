@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { structuredPageSchema } from './schemas/pages';
 
 export const PUBLICATION_STATUSES = ['draft', 'reviewed', 'approved', 'published'] as const;
 export const LOCALES = ['en', 'id'] as const;
@@ -74,4 +75,9 @@ const media = defineCollection({
   }),
 });
 
-export const collections = { projects, codex, devlog, roadmap, media };
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/pages' }),
+  schema: structuredPageSchema,
+});
+
+export const collections = { projects, codex, devlog, roadmap, media, pages };

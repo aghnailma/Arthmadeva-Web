@@ -1,0 +1,58 @@
+{
+  "id": "page-home-en",
+  "locale": "en",
+  "translationKey": "page-home",
+  "status": "published",
+  "route": "/",
+  "template": "home",
+  "title": "Arthmadeva Interactive",
+  "description": "Creating worlds. Inspiring journeys. Independent Indonesian game and creative studio.",
+  "sections": [
+    {
+      "id": "hero",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "hero",
+        "variant": "studio",
+        "eyebrow": "INDEPENDENT CREATIVE STUDIO",
+        "heading": "Creating worlds.",
+        "accentText": "Inspiring journeys.",
+        "summary": "Arthmadeva Interactive is an independent Indonesian studio crafting original games, imaginative worlds, and storytelling.",
+        "actions": [
+          { "label": "Explore Projects", "href": "/projects/", "variant": "primary" },
+          { "label": "About the Studio", "href": "/about/", "variant": "secondary" }
+        ]
+      }
+    },
+    {
+      "id": "showcase",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "project-showcase",
+        "variant": "featured-grid",
+        "eyebrow": "FEATURED WORK",
+        "heading": "ARVENDH Projects",
+        "projectIds": ["project-hota", "project-first-flame"]
+      }
+    },
+    {
+      "id": "explore",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "feature-grid",
+        "variant": "cards",
+        "eyebrow": "STUDIO & WORLD",
+        "heading": "Explore Arthmadeva",
+        "items": [
+          { "title": "Universe", "description": "Spoiler-conscious index of the ARVENDH world.", "link": { "label": "Open Universe", "href": "/universe/", "variant": "primary" } },
+          { "title": "Devlog", "description": "Official development journal and progress notes.", "link": { "label": "Open Devlog", "href": "/devlog/", "variant": "primary" } },
+          { "title": "Roadmap", "description": "Current platform priorities and direction.", "link": { "label": "Open Roadmap", "href": "/roadmap/", "variant": "primary" } },
+          { "title": "Community", "description": "Official channels and nonfinancial support.", "link": { "label": "Open Community", "href": "/community/", "variant": "primary" } }
+        ]
+      }
+    }
+  ]
+}

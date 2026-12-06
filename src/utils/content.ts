@@ -55,3 +55,12 @@ export async function getPublishedCounterparts(
   }
   return result;
 }
+
+export async function getPublishedPageById(id: string) {
+  const pages = await getCollection('pages');
+  const match = pages.find((p) => p.data.id === id && p.data.status === 'published');
+  if (!match) {
+    throw new Error(`Published page "${id}" not found in pages collection`);
+  }
+  return match.data;
+}

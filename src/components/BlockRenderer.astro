@@ -1,0 +1,205 @@
+---
+import type { ContentBlock } from '../schemas/blocks';
+import type { Locale } from '../i18n/locales';
+import { getPublishedCodex, getPublishedDevlog, getPublishedProjects, getPublishedRoadmap } from '../utils/content';
+import { siteUrl } from '../utils/url';
+
+interface Props {
+  block: ContentBlock;
+  lang: Locale;
+}
+
+const { block, lang } = Astro.props;
+
+function resolveHref(href: string): string {
+  if (/^https?:\/\//i.test(href) || /^mailto:/i.test(href)) return href;
+  return siteUrl(href.replace(/^\/+/, ''));
+}
+
+const projects = block.type === 'project-showcase' ? await getPublishedProjects(lang) : [];
+const roadmapItems = block.type === 'roadmap-timeline' ? await getPublishedRoadmap(lang) : [];
+const feedEntries =
+  block.type === 'article-feed'
+    ? block.collection === 'devlog'
+      ? await getPublishedDevlog(lang)
+      : await getPublishedCodex(lang)
+    : [];
+---
+{block.type === 'hero' && (
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{block.eyebrow}</p>
+      <h1>
+        {block.heading}
+        {block.accentText && <> <span>{block.accentText}</span></>}
+      </h1>
+      <p>{block.summary}</p>
+      {block.actions.length > 0 && (
+        <div class="hero-actions">
+          {block.actions.map((act) => (
+            <a class={act.variant === 'primary' ? 'btn' : 'btn-secondary'} href={resolveHref(act.href)}>
+              {act.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+    <div class="hero-logo">
+      <img src={siteUrl('assets/symbol.png')} alt="Arthmadeva Interactive symbol" width="160" height="160" />
+    </div>
+  </section>
+)}
+
+{block.type === 'rich-text' && (
+  <section>
+    {block.eyebrow && <p class="eyebrow">{block.eyebrow}</p>}
+    <h2>{block.heading}</h2>
+    {block.paragraphs.map((p) => (
+      <p>{p}</p>
+    ))}
+  </section>
+)}
+
+{block.type === 'project-showcase' && (
+  <section>
+    {block.eyebrow && <p class="eyebrow">{block.eyebrow}</p>}
+    <h2>{block.heading}</h2>
+    <div class="projects">
+      {projects
+        .filter((p) => block.projectIds.includes(p.data.id))
+        .map((project) => (
+          <article class={`card ${project.data.accent === 'ember' ? 'flagship' : 'mystic-card'}`}>
+            <span class="badge">{project.data.format}</span>
+            <h3 class="franchise-title">{project.data.title}</h3>
+            <p>{project.data.summary}</p>
+            <p class="status">{project.data.developmentStatus}</p>
+            <a href={siteUrl(project.data.routeSlug)}>
+              {lang === 'id' ? `Lihat ${project.data.title}` : `View ${project.data.title}`} &rarr;
+            </a>
+          </article>
+        ))}
+    </div>
+  </section>
+)}
+
+{block.type === 'feature-grid' && (
+  <section>
+    {block.eyebrow && <p class="eyebrow">{block.eyebrow}</p>}
+    <h2>{block.heading}</h2>
+    <div class="grid">
+      {block.items.map((item) => (
+        <article class="card">
+          {item.badge && <span class="badge">{item.badge}</span>}
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          {item.link && <a href={resolveHref(item.link.href)}>{item.link.label} &rarr;</a>}
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+{block.type === 'roadmap-timeline' && (
+  <section>
+    <h2>{block.heading}</h2>
+    <div class="grid">
+      {roadmapItems
+        .filter((r) => block.roadmapIds.includes(r.data.id))
+        .map((item) => (
+          <article class="card">
+            <span class="badge">{String(item.data.stepOrder).padStart(2, '0')} · {item.data.platformStatus}</span>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.summary}</p>
+          </article>
+        ))}
+    </div>
+    {block.footnote && <p class="status">{block.footnote}</p>}
+  </section>
+)}
+
+{block.type === 'empty-state' && (
+  <section>
+    <div class="empty-panel">
+      <span class="badge">{block.badge}</span>
+      <h2>{block.heading}</h2>
+      <p>{block.message}</p>
+      {block.action && <a href={resolveHref(block.action.href)}>{block.action.label} &rarr;</a>}
+    </div>
+  </section>
+)}
+
+{block.type === 'article-feed' && (
+  <section>
+    <h2>{block.heading}</h2>
+    {feedEntries.length === 0 ? (
+      <p class="empty-state">{block.emptyMessage}</p>
+    ) : (
+      <div class="grid">
+        {feedEntries.map((entry) => (
+          <article class="card">
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+)}
+
+{block.type === 'cta' && (
+  <section>
+    <h2>{block.heading}</h2>
+    {block.summary && <p>{block.summary}</p>}
+    <a class="btn" href={resolveHref(block.action.href)}>{block.action.label}</a>
+  </section>
+)}
+
+<style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .hero-logo {
+    padding: 2rem;
+  }
+  .franchise-title {
+    font-family: var(--font-display);
+  }
+  .mystic-card {
+    border-top: 3px solid var(--color-mystic);
+  }
+  .mystic-card .franchise-title {
+    color: var(--color-mystic);
+  }
+  .empty-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .empty-panel h2 {
+    margin: 0;
+  }
+</style>

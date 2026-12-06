@@ -75,6 +75,8 @@ check(() =>
 
 // 3. Unsafe URLs rejected
 check(() => assert.throws(() => safeUrlSchema.parse('javascript:alert(1)')));
+check(() => assert.throws(() => safeUrlSchema.parse(' javascript:alert(1)')));
+check(() => assert.throws(() => safeUrlSchema.parse('//evil.example/path')));
 check(() => assert.throws(() => safeUrlSchema.parse('data:text/html,<script>')));
 check(() => assert.equal(safeUrlSchema.parse('/projects/'), '/projects/'));
 

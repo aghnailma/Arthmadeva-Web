@@ -1,0 +1,58 @@
+{
+  "id": "page-home-id",
+  "locale": "id",
+  "translationKey": "page-home",
+  "status": "published",
+  "route": "/id/",
+  "template": "home",
+  "title": "Arthmadeva Interactive",
+  "description": "Menciptakan dunia. Menginspirasi perjalanan. Studio game dan kreatif independen dari Indonesia.",
+  "sections": [
+    {
+      "id": "hero",
+      "visible": true,
+      "required": true,
+      "block": {
+        "type": "hero",
+        "variant": "studio",
+        "eyebrow": "STUDIO GAME INDEPENDEN",
+        "heading": "Menciptakan dunia.",
+        "accentText": "Menginspirasi perjalanan.",
+        "summary": "Arthmadeva Interactive adalah studio independen Indonesia yang merancang game orisinal, dunia imajinatif, dan penceritaan.",
+        "actions": [
+          { "label": "Jelajahi Proyek", "href": "/id/projects/", "variant": "primary" },
+          { "label": "Tentang Studio", "href": "/id/about/", "variant": "secondary" }
+        ]
+      }
+    },
+    {
+      "id": "showcase",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "project-showcase",
+        "variant": "featured-grid",
+        "eyebrow": "PROYEK UNGGULAN",
+        "heading": "Proyek ARVENDH",
+        "projectIds": ["project-hota-id", "project-first-flame-id"]
+      }
+    },
+    {
+      "id": "explore",
+      "visible": true,
+      "required": false,
+      "block": {
+        "type": "feature-grid",
+        "variant": "cards",
+        "eyebrow": "STUDIO & SEMESTA",
+        "heading": "Jelajahi Arthmadeva",
+        "items": [
+          { "title": "Semesta", "description": "Indeks dunia ARVENDH yang bebas spoiler.", "link": { "label": "Buka Semesta", "href": "/id/universe/", "variant": "primary" } },
+          { "title": "Jurnal Pengembangan", "description": "Catatan kemajuan dan pembaruan resmi studio.", "link": { "label": "Buka Jurnal", "href": "/id/devlog/", "variant": "primary" } },
+          { "title": "Peta Pengembangan", "description": "Prioritas platform dan arah pengembangan saat ini.", "link": { "label": "Buka Peta Pengembangan", "href": "/id/roadmap/", "variant": "primary" } },
+          { "title": "Komunitas", "description": "Saluran resmi dan dukungan non-finansial.", "link": { "label": "Buka Komunitas", "href": "/id/community/", "variant": "primary" } }
+        ]
+      }
+    }
+  ]
+}

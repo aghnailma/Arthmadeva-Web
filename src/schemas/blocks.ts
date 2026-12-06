@@ -3,10 +3,11 @@ import { z } from 'astro/zod';
 export const safeUrlSchema = z
   .string()
   .min(1)
-  .refine(
-    (val) => !/^(?:javascript|data|vbscript):/i.test(val.trim()),
-    'Unsafe URL scheme is not allowed',
-  );
+  .refine((val) => {
+    const trimmed = val.trim();
+    if (trimmed.startsWith('//')) return false;
+    return trimmed.startsWith('/') || /^https?:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed);
+  }, 'Only relative (/...) or https/mailto URLs are allowed');
 
 const ctaLinkSchema = z.object({
   label: z.string().min(1),

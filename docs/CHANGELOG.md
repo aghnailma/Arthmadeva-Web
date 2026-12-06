@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - Phase 05D.2
+
+- Added `pages` Content Collection (`src/content.config.ts`, `src/content/pages/en/home.json`, `src/content/pages/id/home.json`) and hardened `safeUrlSchema` in `src/schemas/blocks.ts`.
+- Implemented `BlockRenderer.astro` and `ModularPage.astro` and migrated `/` and `/id/` to thin route adapters.
+- Added `tests/editing-acceptance.mjs` (3 assertions) proving JSON-only edits update `dist/index.html` without touching `.astro` files, and verified all 24 routes across root and subpath production previews (372 assertions each).
+
 ## Unreleased - Phase 05D.1
 
 - Added permanent engineering principles to `AGENTS.md` and divided Phase 05D into `05D.1`–`05D.3` in `docs/ROADMAP.md`.
